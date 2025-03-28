@@ -1,0 +1,28 @@
+#ifndef CAR_H
+#define CAR_H
+#include <QGraphicsRectItem>
+#include "gameconfig.h"
+#include "gameobject.h"
+
+class Car : public GameObject
+    {
+    public:
+        Car(int x, int y, int width, int height, int speed,  GameConfig::Direction direction)
+            : GameObject(x, y, width, height), m_speed(speed), m_direction(direction) {}
+
+        QPointF prepareMove(float deltaTime) override;
+        void move(QPointF coordinates) override;
+
+        static QList<Car*> s_carsManager;
+
+        const int getSpeed() {return m_speed;}
+        const GameConfig::Direction getDirection() {return m_direction;}
+
+    private:
+        int m_speed;
+        GameConfig::Direction m_direction;
+
+    };
+
+
+#endif // CAR_H

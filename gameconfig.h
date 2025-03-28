@@ -1,0 +1,40 @@
+#ifndef GAMECONFIG_H
+#define GAMECONFIG_H
+
+class GameConfig
+{
+public:
+    GameConfig();
+    enum class Direction{
+        LEFT, UP, RIGHT, DOWN, STILL
+    };
+
+    enum class frogState{
+        GRASS, ROAD
+    };
+
+    enum class obstacleType{
+        TREE, BIN
+    };
+
+
+    static const int GAME_SCREEN_HEIGHT = 400;
+    static const int GAME_SCREEN_WIDTH = 600;
+
+    static const int GAME_UNITS_HEIGHT = 400;
+    static const int GAME_UNITS_WIDTH = 600;
+
+
+    static const int FROG_HEIGHT = 40;
+    static const int FROG_WIDTH = 40;
+    static const int FROG_LIVES = 3;
+    static const int FROG_SPEED = 400;
+    static const int FROG_STARTING_X = 50;
+    static const int FROG_STARTING_Y = 200;
+
+    static const int CAR_WIDTH = 50;
+    static const int CAR_HEIGHT= 30;
+    static const int CAR_SPEED = 100;
+};
+
+#endif // GAMECONFIG_H

@@ -5,6 +5,8 @@
 #include "gameconfig.h"
 #include <QPointF>
 #include "gameobject.h"
+#include "gameobjectobserver.h"
+
 
 
 class Frog : public GameObject
@@ -24,12 +26,17 @@ public:
     void setDirection(GameConfig::Direction direction){m_direction = direction;}
     void setState(GameConfig::frogState state){m_state = state;}
 
+    void attachObserver(GameObjectObserver *observer);
+    void detachObserver(GameObjectObserver *observer);
+    void notify();
+
 private:
 
     int m_speed;
     int m_lives;
     GameConfig::Direction m_direction;
     GameConfig::frogState m_state; // todo: handle this in game logic upon collisions
+    std::list<GameObjectObserver *> list_observer;
 
 };
 

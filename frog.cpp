@@ -2,6 +2,8 @@
 #include "gameconfig.h"
 #include <Qt>
 #include <qbrush.h>
+#include "gameobjectobserver.h"
+#include <iostream>
 
 Frog::Frog() {
     m_height = GameConfig::FROG_HEIGHT;
@@ -46,6 +48,20 @@ void Frog::move(QPointF coordinates) {
 }
 
 
+
+void Frog::attachObserver(GameObjectObserver* observer){
+    list_observer.push_back(observer);
+}
+
+void Frog::detachObserver(GameObjectObserver* observer){
+    list_observer.remove(observer);
+}
+
+void Frog::notify(){
+    foreach (GameObjectObserver* observer, list_observer) {
+        observer->update(m_x, m_x);
+    }
+}
 
 
 

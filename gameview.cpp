@@ -79,3 +79,22 @@ void GameView::drawObstacles(){
 }
 
 
+void GameView::addObserver(GameObjectObserver *observer){
+    l_observers.push_back(observer);
+}
+
+
+void GameView::removeObserver(GameObjectObserver *observer){
+    l_observers.remove(observer);
+}
+
+void GameView::callObservers(){
+    for (GameObjectObserver *observer : l_observers) {
+        observer->draw();
+    }
+}
+
+
+
+
+

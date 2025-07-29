@@ -3,6 +3,17 @@
 #include <QGraphicsRectItem>
 #include <QPointF>
 
+// TODO
+
+/*
+GameObject musi mieć by deafult jako Subject, czyli mieć opcje
+    void attachObserver(GameObjectObserver *observer);
+    void detachObserver(GameObjectObserver *observer);
+    void notify();
+
+
+*/
+
 class GameObject : public QGraphicsRectItem
 {
 public:
@@ -27,3 +38,5 @@ protected:
 };
 
 #endif // GAMEOBJECT_H
+
+

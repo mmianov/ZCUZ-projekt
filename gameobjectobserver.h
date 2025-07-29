@@ -3,7 +3,9 @@
 #include <QGraphicsRectItem>
 #include <QColor>
 #include <qbrush.h>
+#include "gameobject.h"
 
+// GameObjectDrawer
 class GameObjectObserver : public QGraphicsRectItem
 {
 public:
@@ -21,6 +23,12 @@ private:
     int m_width;
     int m_height;
     QColor m_color;
+
+   /* std::list<GameObject *> l_subjects;*/ // tutaj będą trzymane pass by reference wszystkie obiekty i po prostu będzie leciały update po kolei,
+    // i wtedy każdy z nich będzie odpytany o x,y i tyle
+
+    // void attachSubject(GameObject *object);
+    // void detachSubject(GameObject *object);
 
 };
 

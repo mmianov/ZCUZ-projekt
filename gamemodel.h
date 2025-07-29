@@ -13,14 +13,20 @@ public:
     void update(float deltaTime);
     Frog *getFrog();
     void setFrogDirection(GameConfig::Direction direction);
-private:
-    Frog *m_frog;
 
     void spawnCars(int n);
     void spawnObstacles(int n);
 
     void updateFrog(float deltaTime);
     void updateCars(float deltaTime);
+private:
+    Frog *m_frog;
+
+    //void spawnCars(int n);
+    // void spawnObstacles(int n);
+
+    // void updateFrog(float deltaTime);
+    // void updateCars(float deltaTime);
 
     bool checkRectCollision(int xA, int yA, int widthA, int heightA,
                             int xB, int yB, int widthB, int heightB);

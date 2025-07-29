@@ -12,6 +12,10 @@ GameModel::GameModel() {
     m_frog = new Frog();
     GameObjectObserver *frogObserver = new GameObjectObserver(m_frog->getWidth(), m_frog->getHeight());
     m_frog->attachObserver(frogObserver);
+
+
+
+
     // jak przekazać observera do gameview?
     // może GameModel powinien przekazywać go GameView podczas inicjalizacji wszystkich obserwatorów? Ale jak?
     // może zacząć od przebudowy klasy GameModel? Rozbić ją np na Game (gdzie będą same instancje) i na GameMap, na CarManager,

@@ -2,26 +2,36 @@
 #define GAME_H
 #include "gamemodel.h"
 #include "gameview.h"
-#include "gamecontroller.h"
-#include <string>
+#include "carmanager.h"
+#include "frog.h"
+
 
 class Game
 {
 public:
-    Game(GameModel *model, GameView *view, GameController *controller)
-        : m_model(model), m_view(view), m_controller(controller){}
+    Game(GameModel *model, GameView *view)
+        : m_model(model), m_view(view){}
+    //Game();
+    void registerModel(GameModel *model);
+    void registerView(GameView *view);
+
     void start();
+
+    void callUpdate(float deltaTime);
+    void callRender();
+    void receiveControllerFrogInput(GameConfig::Direction direction);
 
 private:
     GameModel *m_model;
     GameView *m_view;
-    GameController *m_controller;
-    std::string carsManager; // class to spawn and manage cars
-    std::string obstacleManager; // class to spawn and manage obstacles
-    std::string boosterManager; // class to spawn and manage boosters
 
 
+    Frog *m_frog;
+    CarManager *m_carManager;
 
+    // std::string carsManager; // class to spawn and manage cars
+    // std::string obstacleManager; // class to spawn and manage obstacles
+    // std::string boosterManager; // class to spawn and manage boosters
 
 };
 

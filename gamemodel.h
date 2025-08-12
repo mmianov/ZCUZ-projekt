@@ -4,6 +4,7 @@
 #include <QRectF>
 #include <QVector>
 #include "frog.h"
+#include "carmanager.h"
 
 class GameModel {
 public:
@@ -17,8 +18,18 @@ public:
     void spawnCars(int n);
     void spawnObstacles(int n);
 
-    void updateFrog(float deltaTime);
-    void updateCars(float deltaTime);
+    static void updateFrog(Frog *frog, float deltaTime);
+    static void updateCars(float deltaTime);
+
+    // UPDATE: methods are now public and  static to function as utils
+    // (maybe later pack them into Utils class?)
+    static bool checkRectCollision(int xA, int yA, int widthA, int heightA,
+                                   int xB, int yB, int widthB, int heightB);
+    static bool checkObstacleCollision(Frog *frog, QPointF temp_coordinates);
+    static bool checkFrogCarCollision(QPointF tempFrogCoordinates, CarManager *carManager);
+    static QPointF checkAndSetCarPosition(QPointF temp_coordinates); //todo: change to camelCase
+
+
 private:
     Frog *m_frog;
 
@@ -28,12 +39,8 @@ private:
     // void updateFrog(float deltaTime);
     // void updateCars(float deltaTime);
 
-    bool checkRectCollision(int xA, int yA, int widthA, int heightA,
-                            int xB, int yB, int widthB, int heightB);
 
-    bool checkObstacleCollision(QPointF temp_coordinates);
-    bool checkCarCollision(QPointF temp_coordinates);
-    QPointF checkAndSetCarPosition(QPointF temp_coordinates);
+
 };
 
 #endif // GAME_MODEL_H

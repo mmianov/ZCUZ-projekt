@@ -7,9 +7,10 @@
 #include "gamemodel.h"
 #include "gameobjectobserver.h"
 
+
 class GameView : public QGraphicsView {
 public:
-    GameView(GameModel *model, QWidget *parent = nullptr);
+    GameView(QWidget *parent = nullptr);
     void render();
     void drawFrog();
     void drawCars();
@@ -19,11 +20,13 @@ public:
     void removeObserver(GameObjectObserver *observer);
     void callObservers();
 
+    void addFrogToScene(GameObjectObserver *frogObserver);
+    void addCarsToScene(std::list<GameObjectObserver*> carObservers);
+    // TODO addObstaclesToScene() oraz addBoostersToScene
+
 
 private:
     QGraphicsScene m_scene;
-    GameModel *m_model;
-    std::list<GameObjectObserver *> l_observers;
 };
 
 #endif // GAME_VIEW_H

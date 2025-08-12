@@ -3,7 +3,8 @@
 #include <Qt>
 #include <qbrush.h>
 #include "gameobjectobserver.h"
-#include <iostream>
+#include "gamemodel.h"
+
 
 Frog::Frog() {
     m_height = GameConfig::FROG_HEIGHT;
@@ -42,28 +43,22 @@ QPointF Frog::prepareMove(float deltaTime){
 void Frog::move(QPointF coordinates) {
     m_x = coordinates.x();
     m_y = coordinates.y();
+    notify();
 
     // reset the direction to STILL to prevent frog from "sliding effect"
     setDirection(GameConfig::Direction::STILL);
 }
 
-
-
-void Frog::attachObserver(GameObjectObserver* observer){
-    list_observer.push_back(observer);
-}
-
-void Frog::detachObserver(GameObjectObserver* observer){
-    list_observer.remove(observer);
-}
-
-void Frog::notify(){
-    foreach (GameObjectObserver* observer, list_observer) {
-        observer->update(m_x, m_x);
-    }
+// maybe add this to GameObject?
+GameObjectObserver* Frog::getObserver(){
+    return m_observer;
 }
 
 
-
+void Frog::update(float deltaTime){
+    //QPointF tempFrogCoordinates = prepareMove(deltaTime);
+    GameModel::updateFrog(this, deltaTime);
+    //notify();
+}
 
 

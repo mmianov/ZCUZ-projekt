@@ -2,6 +2,7 @@
 #define GAMEOBJECT_H
 #include <QGraphicsRectItem>
 #include <QPointF>
+#include "gameobjectobserver.h"
 
 // TODO
 
@@ -14,7 +15,7 @@ GameObject musi mieć by deafult jako Subject, czyli mieć opcje
 
 */
 
-class GameObject : public QGraphicsRectItem
+class GameObject
 {
 public:
     GameObject(int x, int y, int width, int height)
@@ -28,12 +29,20 @@ public:
     int getY() const { return m_y; }
     int getWidth() const { return m_width; }
     int getHeight() const { return m_height; }
+    GameObjectObserver *getObserver();
+
+    void attachObserver(GameObjectObserver *observer);
+    void detachObserver(GameObjectObserver *observer);
+    void notify();
+
 
 protected:
     int m_x;
     int m_y;
     int m_width;
     int m_height;
+    //std::list<GameObjectObserver *> list_observer;
+    GameObjectObserver *m_observer;
 
 };
 

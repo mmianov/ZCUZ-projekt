@@ -12,6 +12,7 @@ QPointF Car::prepareMove(float deltaTime){
 void Car::move(QPointF coordinates){
     m_x = coordinates.x();
     m_y = coordinates.y();
+    notify();
 }
 
 

@@ -13,4 +13,5 @@ void GameObjectObserver::update(int x, int y){
 
 void GameObjectObserver::draw(){
     setPos(m_x, m_y);
+
 }

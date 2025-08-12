@@ -1,20 +1,21 @@
 #include <QApplication>
-#include "gamemodel.h"
-#include "gameview.h"
+// #include "gamemodel.h"
 #include "gamecontroller.h"
 #include "game.h"
+// #include "gameview.h"
 
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
 
-    // może tutaj zrobić obiekt Game, który będzie przyjmował wszystkie 3 obiekty poniżej i spinał je?
     GameModel model;
-    GameView view(&model);
-    GameController controller(&model, &view);
+    GameView view;
+    Game game(&model, &view);
 
-    Game game(&model, &view, &controller);
+    GameController controller(&game, &view);
+
+    // game->registerView(&view);
+    // game->registerModel(&model); //do usunięcia po zastąpieniu funkcji Modelu w Game??
     game.start();
-
     view.show();
     return app.exec();
 }

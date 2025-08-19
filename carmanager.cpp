@@ -87,9 +87,19 @@ jak to wyjdzie to rinse and repeat reszta Managerów i obserwatorów, docelowo a
 
 */
 
-// TODO: set Car X,Y spawn points
 
 void CarManager::spawnObjects(){
+
+
+    /*
+     nowy spawnObject():
+    - musi mieć wgląd w difficulty i map_specs (które dostanie od GameMap)
+    - losuje ilość samochodów per linia (z configu rand miedzy min a max)
+    - losuje prędkość samochodu (LUB ustawia stałą - może dać to jako flagę)
+    - losuje x position dla każdego samochodu na lini (min space albo wgl bez tego)
+
+    */
+
 
     // TODO: przenieść to do GameConfig na koniec
 
@@ -191,7 +201,7 @@ void CarManager::updateObjects(float deltaTime){
     foreach (Car *car, m_cars) {
         // Get the Car position that would be set after this update
         QPointF tempCarCoordinates = car->prepareMove(deltaTime);
-        qDebug() << tempCarCoordinates;
+        //qDebug() << tempCarCoordinates;
         // Check rules for handling the Car in given position to get its new position
         QPointF newCarPosition = GameModel::checkAndSetCarPosition(tempCarCoordinates);
         //qDebug() << newCarPosition;
@@ -205,11 +215,18 @@ void CarManager::updateObjects(float deltaTime){
 }
 
 
-// void initObservers();
 
 void CarManager::initObservers(){
     foreach (Car *car, m_cars) {
         GameObjectObserver *carObserver = new GameObjectObserver(car->getX(), car->getY(), car->getWidth(), car->getWidth());
+
+        if(car->getDirection() == GameConfig::Direction::LEFT){
+            carObserver->setSprite(spriteMapper["car_pink_left"]);
+        }
+        else if (car->getDirection() == GameConfig::Direction::RIGHT){
+            carObserver->setSprite(spriteMapper["car_pink_right"]);
+        }
+
         car->attachObserver(carObserver);
     }
 }

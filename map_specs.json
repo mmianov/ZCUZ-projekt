@@ -1,0 +1,44 @@
+[
+  {
+    "type": "Grass",
+    "position": "GRASS_TOP",
+    "beginYCoordinate": 0,
+    "endYCoordinate": 100
+  },
+  {
+    "type": "Road",
+    "position": "ROAD_TOP",
+    "beginYCoordinate": 100,
+    "endYCoordinate": 200
+  },
+  {
+    "type": "Grass",
+    "position": "GRASS_UPPER_MID",
+    "beginYCoordinate": 200,
+    "endYCoordinate": 330
+  },
+  {
+    "type": "Road",
+    "position": "ROAD_MID",
+    "beginYCoordinate": 330,
+    "endYCoordinate": 400
+  },
+  {
+    "type": "Grass",
+    "position": "GRASS_LOWER_MID",
+    "beginYCoordinate": 400,
+    "endYCoordinate": 560
+  },
+  {
+    "type": "Road",
+    "position": "ROAD_BOTTOM",
+    "beginYCoordinate": 560,
+    "endYCoordinate": 700
+  },
+  {
+    "type": "Grass",
+    "position": "GRASS_BOTTOM",
+    "beginYCoordinate": 700,
+    "endYCoordinate": 800
+  }
+]

@@ -2,6 +2,7 @@
 #include "frog.h"
 #include "carmanager.h"
 #include "gameobjectobserver.h"
+#include "gamemap.h"
 
 /*
 INFO 29.07.2025, 22:19
@@ -14,20 +15,41 @@ INFO 29.07.2025, 22:19
 - DO ZROBIENIA: jak już to będzie siedzieć, trzeba przepisać logikę gry z GameModel: docelowo ta klasa może mieć jakieś mega ogólne rzeczy, a spawny,
 kolizje itp. to będzie już w oddzielnych klasach pewnie
 - DO ZROBIENIA: ogarnąć też setDirection w kontrolerze, wcześniej to info dawał do modelu, teraz trzeba będzie jakoś to zmienić (przekazać np.
-w stylu game.updateFrog -> niby okej, ale mało elegnackie, może np. to będzie triggerować cały update znowu? to z kolei zasobożerne)
-- DO ZROBIENIA: zmienić, aby GameObject nie dziedzyczł już po QGraphicsRectItem
+w stylu game.updateFrog -> niby okej, ale mało elegnackie, może np. to będzie triggerować cały update znowu? to z kolei zasobożerne) -> DONE
+- DO ZROBIENIA: zmienić, aby GameObject nie dziedzyczł już po QGraphicsRectItem -> DONE
 - DO ZROBIENIA: destroy() w GameManagerze
 - uwspólnić QList i std::list
+- uwspólnić qWarning/throw w przypadku ładowania JSONa
 */
 
 
 void Game::start(){
 
     // generacja mapy tutaj
+    // change map to be a member
+    GameMap *map = new GameMap();
+    map->loadLevelDifficultyConfig(":/config/difficulty.json");
+    map->setCurrentLevelDifficulty(DifficultyType::Easy);
+    map->debug_printDifficultyConfig(map->getCurrentLevelDifficulty());
+
+    map->loadMapLayoutConfig(":/config/map_specs.json");
+    // na ten moment działa zaciąganie info o :
+    // - mapie i położeniu laneów
+    // - levelach i wartościach samochodów
+
+    /*
+    teraz mamy pozycje grass i road, wiec mozna zarowno rysować grass i road, ale też spawnić samochody
+    - możliwe że GameMap bedzie musiał mieć np metode w stylu getLanes() żeby car/obstacle/booster Manger wiedział gdzie spawnować obiekty
+    - trzeba zmienić spawn system
+    - trzeba będzie napisać metody do randomizacji spawnów (jakieś utile, może klasa GameUtils)
+    */
+
+
 
     // Spawn necessary game objects (for now without spawning class)
     Frog *frog = new Frog();
-    GameObjectObserver *frogObserver = new GameObjectObserver(frog->getX(), frog->getY(), frog->getWidth(), frog->getHeight());
+    GameObjectObserver *frogObserver = new GameObjectObserver(frog->getX(), frog->getY(), 100, 50);
+    frogObserver->setSprite(spriteMapper["car_pink_left"]);
     frog->attachObserver(frogObserver);
     m_view->addFrogToScene(frogObserver);
     m_frog = frog;
@@ -40,6 +62,9 @@ void Game::start(){
     m_view->addCarsToScene(carManager->getCarObservers());
     m_carManager = carManager;
 
+
+    m_view->addRoadToScene();
+
     // [1] DO ZROBIENIA: aktualizacja metod w GameModel odpowiadających za kolizje i update
     //  -> jak zrobić frog->update() nie przekazując carManagera na potrzeby detekcji kolizji? a może właśnie przekazać?...
     // FIX: na ten moment logika jest częściowo w Game: może potem się to zmieni
@@ -49,7 +74,22 @@ void Game::start(){
     // FIX: spawnuja sie, był problem z update()
 
     // [3] DO ZROBIENIA: samochody się nie updatuja
-    // jak będa sie już updatować: trzeba dokońycz spawn z pliku JSON
+    // jak będa sie już updatować: trzeba dokońycz spawn z pliku JSON -> DONE
+    // FIX: był za mały speed
+
+    // current: ogarnięcie ładowania ulicy i trawy, potem spawny samochodów i kolor + asset żaby i drzew + boosterów
+
+
+
+
+
+
+
+    // [4] DO ZROBIENIA: randomizacja pozycji X dla samochodów -> może zrobić to jako util w GameModel typu getRandomXLocation()
+
+    // [5] DO ZROBIENIA: sprawdzenie kolizji i ogólnie cleanup carManagera: jeśli okej, iść dalej z obstacle i booster
+
+    // [6] DO ZROBIENIA: kwestia mapy -> należałoby jakoś zrenderować na zielono trawę i na szaro ulice -> pytanie jak to ogarnć
 
 
 

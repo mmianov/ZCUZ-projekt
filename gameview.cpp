@@ -93,6 +93,12 @@ void GameView::addCarsToScene(std::list<GameObjectObserver*> carObservers){
 }
 
 
+// TODO: change
+void GameView::addRoadToScene(){
+    QGraphicsRectItem* road = m_scene.addRect(0, 0, 800, 200, Qt::NoPen, QBrush(Qt::green));
+    road->setZValue(-100); // make sure it's below everything else
+}
+
 
 
 // LEGACY

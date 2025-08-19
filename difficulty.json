@@ -1,0 +1,35 @@
+{
+  "Easy": {
+    "min_cars_per_lane": 2,
+    "max_cars_per_lane": 5,
+    "min_speed": 100,
+    "max_speed": 200,
+    "min_boosters": 1,
+    "max_boosters": 3,
+    "min_obstacles": 1,
+    "max_obstacles": 6,
+    "lives": 3
+  },
+  "Medium": {
+    "min_cars_per_lane": 3,
+    "max_cars_per_lane": 6,
+    "min_speed": 150,
+    "max_speed": 300,
+    "min_boosters": 1,
+    "max_boosters": 2,
+    "min_obstacles": 2,
+    "max_obstacles": 7,
+    "lives": 2
+  },
+  "hard": {
+    "min_cars_per_lane": 4,
+    "max_cars_per_lane": 8,
+    "min_speed": 200,
+    "max_speed": 400,
+    "min_boosters": 0,
+    "max_boosters": 1,
+    "min_obstacles": 3,
+    "max_obstacles": 9,
+    "lives": 1
+  }
+}

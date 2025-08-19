@@ -10,11 +10,11 @@ public:
         LEFT, UP, RIGHT, DOWN, STILL
     };
 
-    enum class frogState{
+    enum class frogState{ // TODO: maybe delete?
         GRASS, ROAD
     };
 
-    enum class obstacleType{
+    enum class obstacleType{  // TODO: maybe delete?
         TREE, BIN
     };
 
@@ -32,8 +32,8 @@ public:
     static const int FROG_STARTING_X = GAME_UNITS_WIDTH/2 - FROG_WIDTH;
     static const int FROG_STARTING_Y = GAME_UNITS_HEIGHT - FROG_HEIGHT;
 
-    static const int CAR_WIDTH = 50;
-    static const int CAR_HEIGHT= 30;
+    static const int CAR_WIDTH = 100;
+    static const int CAR_HEIGHT= 50;
     static const int CAR_SPEED = 100;
 
 

@@ -2,11 +2,52 @@
 #define GAMEOBJECTOBSERVER_H
 #include <QGraphicsRectItem>
 #include <QColor>
+#include <QPixmap>
 #include <qbrush.h>
 
-// GameObjectDrawer
 
-// TODO: ogarnąć jak zrobić obserwatora na CarManagera, gdzie trzeba obserwować kilka obiektów
+struct SpriteInfo {
+    QString spriteSheetPath;
+    int xIndex;
+    int yIndex;
+    int spriteWidth;
+    int spriteHeight;
+};
+
+extern QMap<QString, SpriteInfo> spriteMapper;
+
+
+class GameObjectObserver : public QGraphicsPixmapItem
+{
+public:
+    GameObjectObserver(int x, int y, int width, int heigth)
+        :m_x(x), m_y(y), m_width(width), m_height(heigth){
+        // QPixmap pix(":/assets/city_cars_2.png");
+        // pix = pix.scaled(m_width, m_height, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+        // setPixmap(pix);
+        setPos(x, y);
+        //setRect(0, 0,  m_width, m_height);
+    }
+    void setColor(QColor color);
+    void setSprite(const SpriteInfo &info);
+    void update(int x, int y);
+    void draw();
+
+private:
+    int m_x;
+    int m_y;
+    int m_width;
+    int m_height;
+    QColor m_color;
+
+
+};
+
+#endif // GAMEOBJECTOBSERVER_H
+
+/*
+LEGACY
+
 
 class GameObjectObserver : public QGraphicsRectItem
 {
@@ -26,13 +67,6 @@ private:
     int m_height;
     QColor m_color;
 
-   /* std::list<GameObject *> l_subjects;*/ // tutaj będą trzymane pass by reference wszystkie obiekty i po prostu będzie leciały update po kolei,
-    // i wtedy każdy z nich będzie odpytany o x,y i tyle
-
-    // void attachSubject(GameObject *object);
-    // void detachSubject(GameObject *object);
 
 };
-
-#endif // GAMEOBJECTOBSERVER_H
-
+*/

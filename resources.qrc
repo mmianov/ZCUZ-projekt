@@ -1,11 +1,15 @@
 <RCC>
     <qresource prefix="/config">
-        <file>map_layout.json</file>
         <file>map_specs.json</file>
         <file>difficulty.json</file>
     </qresource>
     <qresource prefix="/assets">
         <file>city_cars_2.png</file>
         <file>Frog.png</file>
+        <file>Road.png</file>
+        <file>Road2.png</file>
+        <file>Road3.png</file>
+        <file>Road4.png</file>
+        <file>frog2.png</file>
     </qresource>
 </RCC>

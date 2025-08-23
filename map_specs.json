@@ -9,7 +9,7 @@
     "type": "Road",
     "position": "ROAD_TOP",
     "beginYCoordinate": 100,
-    "endYCoordinate": 200
+    "endYCoordinate": 190
   },
   {
     "type": "Grass",
@@ -21,7 +21,7 @@
     "type": "Road",
     "position": "ROAD_MID",
     "beginYCoordinate": 330,
-    "endYCoordinate": 400
+    "endYCoordinate": 410
   },
   {
     "type": "Grass",
@@ -33,7 +33,7 @@
     "type": "Road",
     "position": "ROAD_BOTTOM",
     "beginYCoordinate": 560,
-    "endYCoordinate": 700
+    "endYCoordinate": 635
   },
   {
     "type": "Grass",

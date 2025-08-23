@@ -14,7 +14,7 @@ QMap<QString, SpriteInfo> spriteMapper = {
     { "car_dark_blue_right", { ":/assets/city_cars_2.png", 0, 102, 52, 20 } },
     { "car_green_left", { ":/assets/city_cars_2.png", 0, 122, 52, 20 } },
     { "car_green_right", { ":/assets/city_cars_2.png", 0, 142, 52, 20 } },
-    { "frog",     { ":/assets/Frog.png", 0, 0, 64, 64 } },
+    { "frog",     { ":/assets/Frog.png", 0, 20, 55, 48 } },
     { "TODO",      { ":/sprites/trees.png", 0, 0, 128, 256 } },
 };
 

@@ -17,6 +17,7 @@ public:
 protected:
     bool eventFilter(QObject *obj, QEvent *event) override;
     void handleKeyPress(QKeyEvent *event);
+    void handleKeyRelease(QKeyEvent *event);
 
 private slots:
     void updateGame();
@@ -26,6 +27,7 @@ private:
     GameView *m_view;
     QTimer m_timer;
     QElapsedTimer m_elapsedTimer;
+    QSet<int> m_pressedKeys;
 };
 
 #endif // GAME_CONTROLLER_H

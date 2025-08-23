@@ -19,9 +19,17 @@ void GameController::updateGame() {
     float deltaTime = m_elapsedTimer.elapsed() / 1000.0f;
     m_elapsedTimer.restart();
 
+    GameConfig::Direction direction = GameConfig::Direction::STILL;
+
+    if (m_pressedKeys.contains(Qt::Key_W)) direction = GameConfig::Direction::UP;
+    else if (m_pressedKeys.contains(Qt::Key_S)) direction = GameConfig::Direction::DOWN;
+    else if (m_pressedKeys.contains(Qt::Key_A)) direction = GameConfig::Direction::LEFT;
+    else if (m_pressedKeys.contains(Qt::Key_D)) direction = GameConfig::Direction::RIGHT;
+
+    m_game->receiveControllerFrogInput(direction);
+
     m_game->callUpdate(deltaTime);
     m_game->callRender();
-    //m_view->render();
 }
 
 // Event handling
@@ -30,24 +38,20 @@ bool GameController::eventFilter(QObject *obj, QEvent *event) {
         handleKeyPress(static_cast<QKeyEvent *>(event));
         return true;
     }
+    else if (event->type() == QEvent::KeyRelease) {
+        handleKeyRelease(static_cast<QKeyEvent *>(event));
+        return true;
+    }
     return QObject::eventFilter(obj, event);
 }
 
-// Key press handling
-void GameController::handleKeyPress(QKeyEvent *event) {
-    int dx = 0, dy = 0;
-    GameConfig::Direction direction;
 
-    switch (event->key()) {
-    case Qt::Key_W: direction = GameConfig::Direction::UP; break;
-    case Qt::Key_S: direction = GameConfig::Direction::DOWN; break;
-    case Qt::Key_A: direction = GameConfig::Direction::LEFT; break;
-    case Qt::Key_D: direction = GameConfig::Direction::RIGHT; break;
-    default:
-        direction = GameConfig::Direction::STILL;
-    }
-    m_game->receiveControllerFrogInput(direction);
-    //m_model->setFrogDirection(direction);
+void GameController::handleKeyPress(QKeyEvent *event) {
+    m_pressedKeys.insert(event->key());
+}
+
+void GameController::handleKeyRelease(QKeyEvent *event) {
+    m_pressedKeys.remove(event->key());
 }
 
 

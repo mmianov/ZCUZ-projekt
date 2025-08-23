@@ -1,7 +1,7 @@
 #ifndef GAMECONFIG_H
 #define GAMECONFIG_H
 
-
+#include "vector"
 
 class GameConfig
 {
@@ -36,6 +36,7 @@ public:
     static const int CAR_WIDTH = 100;
     static const int CAR_HEIGHT= 50;
     static const int SPACE_BETWEEN_CARS = 70;
+
 };
 
 #endif // GAMECONFIG_H

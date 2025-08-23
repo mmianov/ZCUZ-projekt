@@ -39,20 +39,19 @@ void Game::start(){
     std::vector<int> carSpawnPoints = map->getRoadSpawnPoints();
 
 
+    // cel: potrzebuje narysować trawę oraz drogę na mapie
+    // 23.08: jest rysowanie drogi, ale 1) jest trochę bałagan z punktami na spawny. Najlepiej, aby punkty na spawny (zarówno
+    // road jak i grass) zostąły zaciągane z JSONa
+    // 2) samochody mają dziwne hitboxy, coś jest nie tak -> naprawiony frog sprite, trzeba naprawić jeszcze samochodwe sprity
+
+    // poza tymi kwestiami, można dodać trawę i można przejść do przeszkód i boosterów
 
 
 
 
-    // na ten moment działa zaciąganie info o :
-    // - mapie i położeniu laneów
-    // - levelach i wartościach samochodów
 
-    /*
-    teraz mamy pozycje grass i road, wiec mozna zarowno rysować grass i road, ale też spawnić samochody
-    - możliwe że GameMap bedzie musiał mieć np metode w stylu getLanes() żeby car/obstacle/booster Manger wiedział gdzie spawnować obiekty
-    - trzeba zmienić spawn system
-    - trzeba będzie napisać metody do randomizacji spawnów (jakieś utile, może klasa GameUtils)
-    */
+
+
 
 
 
@@ -78,7 +77,9 @@ void Game::start(){
     m_carManager = carManager;
 
 
-    //m_view->addRoadToScene();
+    std::vector<int> roadSpawnPoints = map->getRoadSpawnPoints();
+    m_view->addRoadToScene();
+    //qDebug() << roadSpawnPoints;
 
     // [1] DO ZROBIENIA: aktualizacja metod w GameModel odpowiadających za kolizje i update
     //  -> jak zrobić frog->update() nie przekazując carManagera na potrzeby detekcji kolizji? a może właśnie przekazać?...
@@ -100,11 +101,8 @@ void Game::start(){
 
 
 
-    // [4] DO ZROBIENIA: randomizacja pozycji X dla samochodów -> może zrobić to jako util w GameModel typu getRandomXLocation()
-
     // [5] DO ZROBIENIA: sprawdzenie kolizji i ogólnie cleanup carManagera: jeśli okej, iść dalej z obstacle i booster
 
-    // [6] DO ZROBIENIA: kwestia mapy -> należałoby jakoś zrenderować na zielono trawę i na szaro ulice -> pytanie jak to ogarnć
 
 
 
@@ -147,9 +145,9 @@ void Game::start(){
     //m_model->spawnObstacles(3);
 
 
-    foreach (Car *car, m_carManager->getCars()) {
-        qDebug() << "Car speed: " << car->getSpeed();
-    }
+    // foreach (Car *car, m_carManager->getCars()) {
+    //     qDebug() << "Car speed: " << car->getSpeed();
+    // }
 
 
 }

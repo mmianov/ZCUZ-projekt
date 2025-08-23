@@ -93,10 +93,34 @@ void GameView::addCarsToScene(std::list<GameObjectObserver*> carObservers){
 }
 
 
-// TODO: change
+
 void GameView::addRoadToScene(){
-    QGraphicsRectItem* road = m_scene.addRect(0, 0, 800, 200, Qt::NoPen, QBrush(Qt::green));
-    road->setZValue(-100); // make sure it's below everything else
+
+    QPixmap tile(":/assets/Road4.png");
+
+
+    std::vector<int> roadSpawnPoints = {100, 320, 550};
+
+    // height and width swapped because of 90 degrees rotation
+    int tileWidth = tile.height();
+
+    // Calculate how many tiles fit across the scene width
+    int numTiles = (GameConfig::GAME_SCREEN_WIDTH + tileWidth) / tileWidth + 1;
+
+    foreach (int spawnPoint, roadSpawnPoints) {
+        for (int i = 0; i < numTiles; i++) {
+            int x = i * tileWidth;
+
+            QGraphicsPixmapItem* tileItem = new QGraphicsPixmapItem(tile);
+            tileItem->setPos(x, spawnPoint);
+            tileItem->setRotation(90);
+            tileItem->setZValue(-1);
+
+
+            m_scene.addItem(tileItem);
+        }
+    }
+
 }
 
 

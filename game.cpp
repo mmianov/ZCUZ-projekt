@@ -29,10 +29,20 @@ void Game::start(){
     // change map to be a member
     GameMap *map = new GameMap();
     map->loadLevelDifficultyConfig(":/config/difficulty.json");
+    map->loadMapLayoutConfig(":/config/map_specs.json");
+
     map->setCurrentLevelDifficulty(DifficultyType::Easy);
     map->debug_printDifficultyConfig(map->getCurrentLevelDifficulty());
 
-    map->loadMapLayoutConfig(":/config/map_specs.json");
+    levelDifficultyConfig currentConfig = map->getDifficultyConfig(map->getCurrentLevelDifficulty());
+    std::vector<LaneConfig> lanes = map->getLanes();
+    std::vector<int> carSpawnPoints = map->getRoadSpawnPoints();
+
+
+
+
+
+
     // na ten moment działa zaciąganie info o :
     // - mapie i położeniu laneów
     // - levelach i wartościach samochodów
@@ -49,21 +59,26 @@ void Game::start(){
     // Spawn necessary game objects (for now without spawning class)
     Frog *frog = new Frog();
     GameObjectObserver *frogObserver = new GameObjectObserver(frog->getX(), frog->getY(), 100, 50);
-    frogObserver->setSprite(spriteMapper["car_pink_left"]);
+    frogObserver->setSprite(spriteMapper["frog"]);
     frog->attachObserver(frogObserver);
     m_view->addFrogToScene(frogObserver);
     m_frog = frog;
 
 
     CarManager *carManager = new CarManager();
-    carManager->readMapLayout();
+    carManager->setYCoordinateCarSpawnPoints(carSpawnPoints);
+    carManager->setCarsSpawnCountRange(currentConfig.minCarsPerLane, currentConfig.maxCarsPerLane);
+    carManager->setCarsSpeedRange(currentConfig.minSpeed, currentConfig.maxSpeed);
+
+
+    carManager->readMapLayout(); // delete
     carManager->spawnObjects();
     carManager->initObservers();
     m_view->addCarsToScene(carManager->getCarObservers());
     m_carManager = carManager;
 
 
-    m_view->addRoadToScene();
+    //m_view->addRoadToScene();
 
     // [1] DO ZROBIENIA: aktualizacja metod w GameModel odpowiadających za kolizje i update
     //  -> jak zrobić frog->update() nie przekazując carManagera na potrzeby detekcji kolizji? a może właśnie przekazać?...

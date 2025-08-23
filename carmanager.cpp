@@ -7,191 +7,107 @@
 #include "car.h"
 #include "gameconfig.h"
 #include "gamemodel.h"
-
-
+#include "gameutils.h"
 
 CarManager::CarManager() {
 }
 
 
+// TODO: delete or change
 void CarManager::readMapLayout(){
     // Get layout from config
-    QFile file(":/config/map_layout.json");
-    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        qWarning() << "Failed to open map layout.";
-        return;
-    }
+    // QFile file(":/config/map_layout.json");
+    // if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+    //     qWarning() << "Failed to open map layout.";
+    //     return;
+    // }
 
-    // Read the file and handle errors
-    QByteArray jsonData = file.readAll();
-    QJsonParseError parseError;
-    QJsonDocument doc = QJsonDocument::fromJson(jsonData, &parseError);
-    file.close();
+    // // Read the file and handle errors
+    // QByteArray jsonData = file.readAll();
+    // QJsonParseError parseError;
+    // QJsonDocument doc = QJsonDocument::fromJson(jsonData, &parseError);
+    // file.close();
 
-    if (parseError.error != QJsonParseError::NoError) {
-        qWarning() << "JSON parse error:" << parseError.errorString();
-        return;
-    }
+    // if (parseError.error != QJsonParseError::NoError) {
+    //     qWarning() << "JSON parse error:" << parseError.errorString();
+    //     return;
+    // }
 
-    if (!doc.isArray()) {
-        qWarning() << "Something went wrong: expected JSON array at top level.";
-        return;
-    }
+    // if (!doc.isArray()) {
+    //     qWarning() << "Something went wrong: expected JSON array at top level.";
+    //     return;
+    // }
 
-    QJsonArray mapArray = doc.array();
+    // QJsonArray mapArray = doc.array();
 
-    // Get it in JSON format
-    for (const QJsonValue &val : mapArray) {
-        if (!val.isObject()) continue;
+    // // Get it in JSON format
+    // for (const QJsonValue &val : mapArray) {
+    //     if (!val.isObject()) continue;
 
-        QJsonObject row = val.toObject();
-        QString type = row["type"].toString();
-        QString location = row["location"].toString();
-        //int id = row["id"].toInt();
+    //     QJsonObject row = val.toObject();
+    //     QString type = row["type"].toString();
+    //     QString location = row["location"].toString();
+    //     //int id = row["id"].toInt();
 
-        if (type != "lane") continue;
+    //     if (type != "lane") continue;
 
-        // Get car specifications
-        QJsonObject specs = row["specs"].toObject();
+    //     // Get car specifications
+    //     QJsonObject specs = row["specs"].toObject();
 
-        int carsLeft = specs["carsLeft"].toInt();
-        int speedLeft = specs["speedLeft"].toInt();
+    //     int carsLeft = specs["carsLeft"].toInt();
+    //     int speedLeft = specs["speedLeft"].toInt();
 
-        // Push data to m_lanes as struct to store it (to later use in spawn method)
-        m_lanes.push_back({
-            location, carsLeft, speedLeft, "LEFT"
-        });
+    //     // Push data to m_lanes as struct to store it (to later use in spawn method)
+    //     m_lanes.push_back({
+    //         location, carsLeft, speedLeft, "LEFT"
+    //     });
 
-        int carsRight = specs["carsRight"].toInt();
-        int speedRight = specs["speedRight"].toInt();
+    //     int carsRight = specs["carsRight"].toInt();
+    //     int speedRight = specs["speedRight"].toInt();
 
-        m_lanes.push_back({
-            location, carsRight, speedRight, "RIGHT"
-        });
-    }
+    //     m_lanes.push_back({
+    //         location, carsRight, speedRight, "RIGHT"
+    //     });
+    // }
 
-    qDebug() << "[*] carManager.readMapLayout() finished";
+    // qDebug() << "[*] carManager.readMapLayout() finished";
 }
 
-
-// DO ZROBIENIA:
-/*
-- ustawić spawn pointy -> IN PROGRESS (metodą prób i błędów)
-- zapiąć CarManagera do Game -> DONE
-- zapiąć logike z GameModel pod update poruszających się samochodów -> DONE
-- zapiąc obserwatora na CarManagera -> DONE
-    -> ogarnąć jak zapiąć obserwatora pod kilka obiektów (samochody)
-- zapiąć osberwatora pod GameView
-- zrobić PoC samych samochodów (wtedy będzie test Game + Managera + updatwe + GameController + GameView + Obserwatora -
-jak to wyjdzie to rinse and repeat reszta Managerów i obserwatorów, docelowo aby wszystko siedziało na mapie tam gdzie trzebaw)
-
-*/
 
 
 void CarManager::spawnObjects(){
 
+    foreach (int spawnPointYCoordinate, m_carSpawnYCoordinates) {
 
-    /*
-     nowy spawnObject():
-    - musi mieć wgląd w difficulty i map_specs (które dostanie od GameMap)
-    - losuje ilość samochodów per linia (z configu rand miedzy min a max)
-    - losuje prędkość samochodu (LUB ustawia stałą - może dać to jako flagę)
-    - losuje x position dla każdego samochodu na lini (min space albo wgl bez tego)
+        int carsLeft = GameUtils::getRandomValue(m_carsMinSpawnCount, m_carsMaxSpawnCount);
+        int carsRight = GameUtils::getRandomValue(m_carsMinSpawnCount, m_carsMaxSpawnCount);
+        int carsLeftSpeed = GameUtils::getRandomValue(m_carsMinSpeed, m_carsMaxSpeed);
+        int carsRightSpeed = GameUtils::getRandomValue(m_carsMinSpeed, m_carsMaxSpeed);
 
-    */
+        std::vector<int> xSpawnPointsRight = GameUtils::getRandomXCarCoordinate(GameConfig::GAME_UNITS_WIDTH, carsRight, GameConfig::CAR_WIDTH);
 
-
-    // TODO: przenieść to do GameConfig na koniec
-
-
-    int SPACE_BETWEEN_CARS = 70;
-
-    int TOP_LANE_SPAWN_Y = 100;
-    int MIDDLE_LANE_SPAWN_Y = 330;
-    int BOTTOM_LANE_SPAWN_Y = 560;
-
-
-    // TODO: change x spawn points to be randomized and move points to GameConfig
-
-    // Check lanes and spawn Cars according to map layout
-    foreach (const LaneCarConfig& lane, m_lanes) {
-
-        // BOTTOM lane, cars travelling left
-        if(lane.location == "BOTTOM" && lane.direction == "LEFT") {
-            for (int i = 0; i < lane.count; ++i) {
-                Car *car = new Car(0, BOTTOM_LANE_SPAWN_Y,
-                                    GameConfig::CAR_WIDTH,
-                                    GameConfig::CAR_HEIGHT,
-                                    lane.speed,
-                                    GameConfig::Direction::LEFT);
-                m_cars.append(car);
-                qDebug() << "appended BOTTOM LEFT";
-            }
+        foreach (int xSpawnPoint, xSpawnPointsRight) {
+            Car *car = new Car(xSpawnPoint, spawnPointYCoordinate,
+                               GameConfig::CAR_WIDTH,
+                               GameConfig::CAR_HEIGHT,
+                               carsRightSpeed,
+                               GameConfig::Direction::RIGHT);
+            m_cars.append(car);
+            qDebug() << "Car spawned: " << car->getX() << "," << car->getY() << ", direction RIGHT, speed " << car->getSpeed();
         }
 
-        // First lane, cars travelling right
-        else if(lane.location == "BOTTOM" && lane.direction == "RIGHT") {
-            for (int i = 0; i < lane.count; ++i) {
-                Car *car = new Car(0, BOTTOM_LANE_SPAWN_Y + SPACE_BETWEEN_CARS,
-                                   GameConfig::CAR_WIDTH,
-                                   GameConfig::CAR_HEIGHT,
-                                   lane.speed,
-                                   GameConfig::Direction::RIGHT);
-                m_cars.append(car);
-                 qDebug() << "appended BOTTOM RIGHT";
-            }
-        }
+        std::vector<int> xSpawnPointsLeft = GameUtils::getRandomXCarCoordinate(GameConfig::GAME_UNITS_WIDTH, carsLeft, GameConfig::CAR_WIDTH);
 
-        // Second lane, cars travelling left
-        else if(lane.location == "MIDDLE" && lane.direction == "LEFT") {
-            for (int i = 0; i < lane.count; ++i) {
-                Car *car = new Car(0, MIDDLE_LANE_SPAWN_Y,
-                                   GameConfig::CAR_WIDTH,
-                                   GameConfig::CAR_HEIGHT,
-                                   lane.speed,
-                                   GameConfig::Direction::LEFT);
-                m_cars.append(car);
-            }
-        }
-
-        // Second lane, cars travelling right
-        else if(lane.location == "MIDDLE" && lane.direction == "RIGHT") {
-            for (int i = 0; i < lane.count; ++i) {
-                Car *car = new Car(0 , MIDDLE_LANE_SPAWN_Y + SPACE_BETWEEN_CARS,
-                                   GameConfig::CAR_WIDTH,
-                                   GameConfig::CAR_HEIGHT,
-                                   lane.speed,
-                                   GameConfig::Direction::RIGHT);
-                m_cars.append(car);
-            }
-        }
-
-        // Third lane, cars travelling left
-        else if(lane.location == "TOP" && lane.direction == "LEFT") {
-            for (int i = 0; i < lane.count; ++i) {
-                Car *car = new Car(0, TOP_LANE_SPAWN_Y,
-                                   GameConfig::CAR_WIDTH,
-                                   GameConfig::CAR_HEIGHT,
-                                   lane.speed,
-                                   GameConfig::Direction::LEFT);
-                m_cars.append(car);
-            }
-        }
-
-        // Third lane, cars travelling right
-        else if(lane.location == "TOP" && lane.direction == "RIGHT") {
-            for (int i = 0; i < lane.count; ++i) {
-                Car *car = new Car(0, TOP_LANE_SPAWN_Y + SPACE_BETWEEN_CARS,
-                                   GameConfig::CAR_WIDTH,
-                                   GameConfig::CAR_HEIGHT,
-                                   lane.speed,
-                                   GameConfig::Direction::RIGHT);
-                m_cars.append(car);
-            }
+        foreach (int xSpawnPoint, xSpawnPointsLeft) {
+            Car *car = new Car(xSpawnPoint, spawnPointYCoordinate - GameConfig::SPACE_BETWEEN_CARS,
+                               GameConfig::CAR_WIDTH,
+                               GameConfig::CAR_HEIGHT,
+                               carsLeftSpeed,
+                               GameConfig::Direction::LEFT);
+            m_cars.append(car);
+            qDebug() << "Car spawned: " << car->getX() << "," << car->getY() << ", direction RIGHT, speed " << car->getSpeed();
         }
     }
-
-
 
     qDebug() << "[*] carManager.spawnObjects() finished";
 }
@@ -220,13 +136,9 @@ void CarManager::initObservers(){
     foreach (Car *car, m_cars) {
         GameObjectObserver *carObserver = new GameObjectObserver(car->getX(), car->getY(), car->getWidth(), car->getWidth());
 
-        if(car->getDirection() == GameConfig::Direction::LEFT){
-            carObserver->setSprite(spriteMapper["car_pink_left"]);
-        }
-        else if (car->getDirection() == GameConfig::Direction::RIGHT){
-            carObserver->setSprite(spriteMapper["car_pink_right"]);
-        }
-
+        bool goingLeft = (car->getDirection() == GameConfig::Direction::LEFT);
+        QString spriteKey = GameUtils::getRandomCarSpriteKey(goingLeft);
+        carObserver->setSprite(spriteMapper[spriteKey]);
         car->attachObserver(carObserver);
     }
 }

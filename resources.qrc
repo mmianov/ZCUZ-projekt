@@ -6,5 +6,6 @@
     </qresource>
     <qresource prefix="/assets">
         <file>city_cars_2.png</file>
+        <file>Frog.png</file>
     </qresource>
 </RCC>

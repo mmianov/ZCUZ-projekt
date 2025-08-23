@@ -147,3 +147,25 @@ void GameMap::debug_printDifficultyConfig(DifficultyType difficulty){
              << "Lives:" << cfg.lives;
 
 }
+
+
+
+
+std::vector<int> GameMap::getRoadSpawnPoints(){
+    std::vector<int> spawnPoints;
+    foreach (LaneConfig lane, m_lanes) {
+        if (lane.type == LaneType::Road) {
+            spawnPoints.push_back(lane.endYCoordinate);
+        }
+    }
+    return spawnPoints;
+}
+std::vector<int> GameMap::getGrassSpawnPoints(){
+    std::vector<int> spawnPoints;
+    foreach (LaneConfig lane, m_lanes) {
+        if (lane.type == LaneType::Grass) {
+            spawnPoints.push_back(lane.endYCoordinate);
+        }
+    }
+    return spawnPoints;
+}

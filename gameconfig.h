@@ -2,6 +2,7 @@
 #define GAMECONFIG_H
 
 
+
 class GameConfig
 {
 public:
@@ -34,16 +35,7 @@ public:
 
     static const int CAR_WIDTH = 100;
     static const int CAR_HEIGHT= 50;
-    static const int CAR_SPEED = 100;
-
-
-    // todo: change
-    static const int CAR_SPAWN_LEFT_X = -50;
-    static const int CAR_SPAWN_RIGHT_X = 200;
-
-    static const int CAR_SPAWN_LANE1_Y = 100;
-    static const int CAR_SPAWN_LANE2_Y = 200;
-    static const int CAR_SPAWN_LANE3_Y = 300;
+    static const int SPACE_BETWEEN_CARS = 70;
 };
 
 #endif // GAMECONFIG_H

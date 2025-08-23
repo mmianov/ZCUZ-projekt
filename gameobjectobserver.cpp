@@ -1,13 +1,21 @@
 #include "gameobjectobserver.h"
 
 
+// todo: maybe cropp them better
+// todo: uwspólnić wymiary spritesów i wymiary samochodów, ponieważ inaczej jest dziwny hitbox
+
+
 QMap<QString, SpriteInfo> spriteMapper = {
     { "car_pink_left",  { ":/assets/city_cars_2.png", 0, 0, 53, 25 } },
     { "car_pink_right", { ":/assets/city_cars_2.png", 0, 25, 53, 20 } },
-    { "car_blue_left", { ":/assets/city_cars_2.png", 0, 1, 64, 32 } },
-    { "frog_idle",     { ":/sprites/frog.png", 0, 0, 32, 32 } },
-    { "frog_jump",     { ":/sprites/frog.png", 1, 0, 32, 32 } },
-    { "tree_big",      { ":/sprites/trees.png", 0, 0, 128, 256 } }
+    { "car_blue_left", { ":/assets/city_cars_2.png", 0, 44, 53, 20 } },
+    { "car_blue_right", { ":/assets/city_cars_2.png", 0, 63, 53, 20 } },
+    { "car_dark_blue_left", { ":/assets/city_cars_2.png", 0, 83, 52, 20 } },
+    { "car_dark_blue_right", { ":/assets/city_cars_2.png", 0, 102, 52, 20 } },
+    { "car_green_left", { ":/assets/city_cars_2.png", 0, 122, 52, 20 } },
+    { "car_green_right", { ":/assets/city_cars_2.png", 0, 142, 52, 20 } },
+    { "frog",     { ":/assets/Frog.png", 0, 0, 64, 64 } },
+    { "TODO",      { ":/sprites/trees.png", 0, 0, 128, 256 } },
 };
 
 

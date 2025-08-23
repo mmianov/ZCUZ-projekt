@@ -18,7 +18,6 @@ struct LaneConfig {
 };
 
 
-
 struct levelDifficultyConfig {
     DifficultyType difficulty;
 
@@ -60,6 +59,10 @@ public:
     GameMap();
     void loadMapLayoutConfig(const QString& configFile);
     void loadLevelDifficultyConfig(const QString& configFile);
+
+    std::vector<LaneConfig> getLanes() {return m_lanes;} // delete?
+    std::vector<int> getRoadSpawnPoints();
+    std::vector<int> getGrassSpawnPoints();
 
     DifficultyType getCurrentLevelDifficulty() {return m_currentDifficulty;}
     void setCurrentLevelDifficulty(DifficultyType difficulty) {m_currentDifficulty = difficulty;}

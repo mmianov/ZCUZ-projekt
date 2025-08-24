@@ -5,6 +5,7 @@
 #include <QVector>
 #include "frog.h"
 #include "carmanager.h"
+#include "obstaclemanager.h"
 
 class GameModel {
 public:
@@ -25,8 +26,9 @@ public:
     // (maybe later pack them into Utils class?)
     static bool checkRectCollision(int xA, int yA, int widthA, int heightA,
                                    int xB, int yB, int widthB, int heightB);
-    static bool checkObstacleCollision(Frog *frog, QPointF temp_coordinates);
+    //static bool checkObstacleCollision(Frog *frog, QPointF temp_coordinates);
     static bool checkFrogCarCollision(QPointF tempFrogCoordinates, CarManager *carManager);
+    static bool checkFrogObstacleCollision(QPointF tempFrogCoordinates, ObstacleManager* obstacleManager);
     static QPointF checkAndSetCarPosition(QPointF temp_coordinates); //todo: change to camelCase
 
 

@@ -13,7 +13,6 @@ public:
     virtual void spawnObjects() = 0;
     virtual void updateObjects(float deltaTime) = 0;
     //virtual void destroyObjects() =0; // TODO: implement
-    virtual void readMapLayout() = 0;
     virtual void initObservers() = 0;
 
     int getObjectsCount() const { return m_gameObjects.size(); }

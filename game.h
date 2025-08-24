@@ -4,6 +4,7 @@
 #include "gameview.h"
 #include "carmanager.h"
 #include "frog.h"
+#include "obstaclemanager.h"
 
 
 class Game
@@ -28,6 +29,7 @@ private:
 
     Frog *m_frog;
     CarManager *m_carManager;
+    ObstacleManager *m_obstacleManager;
 
     // std::string carsManager; // class to spawn and manage cars
     // std::string obstacleManager; // class to spawn and manage obstacles

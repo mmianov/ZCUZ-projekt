@@ -1,13 +1,13 @@
 {
   "Easy": {
-    "min_cars_per_lane": 2,
-    "max_cars_per_lane": 5,
+    "min_cars_per_lane": 1,
+    "max_cars_per_lane": 3,
     "min_speed": 100,
     "max_speed": 200,
     "min_boosters": 1,
     "max_boosters": 3,
-    "min_obstacles": 1,
-    "max_obstacles": 6,
+    "min_obstacles": 2,
+    "max_obstacles": 4,
     "lives": 3
   },
   "Medium": {

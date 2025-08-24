@@ -21,8 +21,8 @@ public:
     void callObservers();
 
     void addFrogToScene(GameObjectObserver *frogObserver);
-    void addCarsToScene(std::list<GameObjectObserver*> carObservers);
-    void addRoadToScene();
+    void addObjectsToScene(std::list<GameObjectObserver*> carObservers);
+    void addTextureToScene(std::vector<int> textureRenderCoordinates, QString textureFilename, bool rotate = false);
     // TODO addObstaclesToScene() oraz addBoostersToScene
 
 

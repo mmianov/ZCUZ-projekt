@@ -13,8 +13,8 @@ enum class DifficultyType { Easy, Medium, Hard };
 struct LaneConfig {
     LaneType type;
     LanePosition position;
-    int beginYCoordinate;
-    int endYCoordinate;
+    int yBackgroundCoordinte;
+    int yObjectCoordinate;
 };
 
 
@@ -63,6 +63,8 @@ public:
     std::vector<LaneConfig> getLanes() {return m_lanes;} // delete?
     std::vector<int> getRoadSpawnPoints();
     std::vector<int> getGrassSpawnPoints();
+    std::vector<int> getRoadRenderCoordinates();
+    std::vector<int> getGrassRenderCoordinates();
 
     DifficultyType getCurrentLevelDifficulty() {return m_currentDifficulty;}
     void setCurrentLevelDifficulty(DifficultyType difficulty) {m_currentDifficulty = difficulty;}

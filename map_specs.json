@@ -2,43 +2,44 @@
   {
     "type": "Grass",
     "position": "GRASS_TOP",
-    "beginYCoordinate": 0,
-    "endYCoordinate": 100
+    "yBackgroundCoordinte": 0,
+    "yObjectCoordinate": 62
   },
   {
     "type": "Road",
     "position": "ROAD_TOP",
-    "beginYCoordinate": 100,
-    "endYCoordinate": 190
+    "yBackgroundCoordinte": 100,
+    "yObjectCoordinate": 190
   },
   {
     "type": "Grass",
     "position": "GRASS_UPPER_MID",
-    "beginYCoordinate": 200,
-    "endYCoordinate": 330
+    "yBackgroundCoordinte": 200,
+    "yObjectCoordinate": 283
   },
   {
     "type": "Road",
     "position": "ROAD_MID",
-    "beginYCoordinate": 330,
-    "endYCoordinate": 410
+    "yBackgroundCoordinte": 320,
+    "yObjectCoordinate": 410
   },
   {
     "type": "Grass",
     "position": "GRASS_LOWER_MID",
-    "beginYCoordinate": 400,
-    "endYCoordinate": 560
+    "yBackgroundCoordinte": 400,
+    "yObjectCoordinate": 515
   },
   {
     "type": "Road",
     "position": "ROAD_BOTTOM",
-    "beginYCoordinate": 560,
-    "endYCoordinate": 635
+    "yBackgroundCoordinte": 550,
+    "yObjectCoordinate": 635
   },
   {
     "type": "Grass",
     "position": "GRASS_BOTTOM",
-    "beginYCoordinate": 700,
-    "endYCoordinate": 800
+    "yBackgroundCoordinte": 700,
+    "yObjectCoordinate": 800
   }
 ]
+

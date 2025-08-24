@@ -18,36 +18,9 @@ GameView::GameView(QWidget *parent) // parent widget could be deleted?
     setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
-    // Not sure if thats needed, I dont understand it at this point (todo: QT docs read)
-    //setTransform(QTransform());  // No scaling (1:1 ratio)
-    //setRenderHint(QPainter::Antialiasing, true); // Smooth rendering
+    m_scene.setBackgroundBrush(QColor(154, 212, 83));
 
-    // // Add Frog object to thse scene
-    // Frog* frog = m_model->getFrog();
-    // m_scene.addItem(frog);
-    // frog->setRect(0, 0, frog->getWidth(), frog->getHeight());
-    // frog->setBrush(Qt::green);
-
-    // // Add Car objects to the scene
-    // foreach (Car* car, Car::s_carsManager) {
-    //     m_scene.addItem(car);
-    //     car->setRect(0, 0, car->getWidth(), car->getHeight());
-    //     car->setBrush(Qt::red);
-    // }
-
-    // // Add Obstacle objects to the scene
-    // foreach (Obstacle* obstacle, Obstacle::s_obstacleManager) {
-    //     m_scene.addItem(obstacle);
-
-    //     obstacle->setRect(0, 0, obstacle->getWidth(), obstacle->getHeight());
-    //     obstacle->setBrush(Qt::yellow);
-    //     obstacle->setPos(obstacle->getX(), obstacle->getY());
-
-    //     qDebug() << "Logical: (" << obstacle->getX() << ", " << obstacle->getY() << ") "
-    //              << "ScenePos: (" << obstacle->scenePos().x() << ", " << obstacle->scenePos().y() << ")";
-
-    // }
-
+    //170, 255, 128
 
 }
 
@@ -57,71 +30,46 @@ void GameView::render() {
 
 }
 
-// // change Frog QGraphicsRectItem position on screen
-// void GameView::drawFrog(){
-//     Frog* frog = m_model->getFrog();
-//     frog->setPos(frog->getX(), frog->getY());
-// }
-
-// // change Car QGraphicsRectItem position on screen
-// void GameView::drawCars(){
-//     foreach (Car* car, Car::s_carsManager) {
-//         car->setPos(car->getX(), car->getY());
-//     }
-// }
-
-// // For now, this function is not needed, as once we set the obstacle we dont want them to move
-// // It could be used in the future to move them within levels maybe?
-// void GameView::drawObstacles(){
-//     foreach (Obstacle* obstacle, Obstacle::s_obstacleManager) {
-//         obstacle->setPos(obstacle->getX(), obstacle->getY());
-//     }
-// }
-
 
 void GameView::addFrogToScene(GameObjectObserver *frogObserver){
     m_scene.addItem(frogObserver);
-    frogObserver->setColor(Qt::green);
 }
 
 
-void GameView::addCarsToScene(std::list<GameObjectObserver*> carObservers){
-    foreach (GameObjectObserver *carObserver, carObservers) {
-        m_scene.addItem(carObserver);
-        carObserver->setColor(Qt::red);
+void GameView::addObjectsToScene(std::list<GameObjectObserver*> objectObservers){
+    foreach (GameObjectObserver *objectObserver, objectObservers) {
+        m_scene.addItem(objectObserver);
     }
 }
 
 
 
-void GameView::addRoadToScene(){
+void GameView::addTextureToScene(std::vector<int> textureRenderCoordinates, QString textureFilename, bool rotate){
 
-    QPixmap tile(":/assets/Road4.png");
+    QPixmap tile(textureFilename);
 
+    // height and width might need to be swapped because of 90 degrees rotation
+    int tileWidth = rotate ? tile.height() : tile.width();
 
-    std::vector<int> roadSpawnPoints = {100, 320, 550};
-
-    // height and width swapped because of 90 degrees rotation
-    int tileWidth = tile.height();
-
-    // Calculate how many tiles fit across the scene width
     int numTiles = (GameConfig::GAME_SCREEN_WIDTH + tileWidth) / tileWidth + 1;
 
-    foreach (int spawnPoint, roadSpawnPoints) {
+    foreach (int spawnPoint, textureRenderCoordinates) {
         for (int i = 0; i < numTiles; i++) {
             int x = i * tileWidth;
 
             QGraphicsPixmapItem* tileItem = new QGraphicsPixmapItem(tile);
             tileItem->setPos(x, spawnPoint);
-            tileItem->setRotation(90);
+            if(rotate){
+                tileItem->setRotation(90);
+            }
             tileItem->setZValue(-1);
-
 
             m_scene.addItem(tileItem);
         }
     }
 
 }
+
 
 
 

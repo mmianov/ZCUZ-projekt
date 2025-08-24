@@ -63,15 +63,15 @@ void GameMap::loadMapLayoutConfig(const QString& configFile) {
 
         QJsonObject laneObj = laneValue.toObject();
         if (!laneObj.contains("type") || !laneObj.contains("position") ||
-            !laneObj.contains("beginYCoordinate") || !laneObj.contains("endYCoordinate")) {
+            !laneObj.contains("yBackgroundCoordinte") || !laneObj.contains("yObjectCoordinate")) {
             throw std::runtime_error("Missing required keys in lane definition.");
         }
 
         LaneConfig lane;
         lane.type = stringToLaneType(laneObj["type"].toString());
         lane.position = stringToLanePosition(laneObj["position"].toString());
-        lane.beginYCoordinate = laneObj["beginYCoordinate"].toInt();
-        lane.endYCoordinate   = laneObj["endYCoordinate"].toInt();
+        lane.yBackgroundCoordinte = laneObj["yBackgroundCoordinte"].toInt();
+        lane.yObjectCoordinate   = laneObj["yObjectCoordinate"].toInt();
 
         m_lanes.push_back(lane);
     }
@@ -153,7 +153,7 @@ std::vector<int> GameMap::getRoadSpawnPoints(){
     std::vector<int> spawnPoints;
     foreach (LaneConfig lane, m_lanes) {
         if (lane.type == LaneType::Road) {
-            spawnPoints.push_back(lane.endYCoordinate);
+            spawnPoints.push_back(lane.yObjectCoordinate);
         }
     }
     return spawnPoints;
@@ -164,10 +164,32 @@ std::vector<int> GameMap::getGrassSpawnPoints(){
     std::vector<int> spawnPoints;
     foreach (LaneConfig lane, m_lanes) {
         if (lane.type == LaneType::Grass) {
-            spawnPoints.push_back(lane.beginYCoordinate);
+            spawnPoints.push_back(lane.yObjectCoordinate);
         }
     }
     return spawnPoints;
+}
+
+
+std::vector<int> GameMap::getRoadRenderCoordinates(){
+    std::vector<int> renderCoordinates;
+    foreach (LaneConfig lane, m_lanes) {
+        if (lane.type == LaneType::Road) {
+            renderCoordinates.push_back(lane.yBackgroundCoordinte);
+        }
+    }
+    return renderCoordinates;
+}
+
+// delete if not used
+std::vector<int> GameMap::getGrassRenderCoordinates(){
+    std::vector<int> renderCoordinates;
+    foreach (LaneConfig lane, m_lanes) {
+        if (lane.type == LaneType::Grass) {
+            renderCoordinates.push_back(lane.yBackgroundCoordinte);
+        }
+    }
+    return renderCoordinates;
 }
 
 

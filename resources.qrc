@@ -11,5 +11,7 @@
         <file>Road3.png</file>
         <file>Road4.png</file>
         <file>frog2.png</file>
+        <file>Grass.png</file>
+        <file>city-pack.png</file>
     </qresource>
 </RCC>

@@ -5,6 +5,7 @@
 #include <QRectF>
 #include "gameobjectobserver.h"
 #include "carmanager.h"
+#include "obstaclemanager.h"
 
 // UPDATE: GameModel wil be the main logic of the game, as in where things can move etc, BUT
 // will not be doing the moving itself, it will be delegated to managers
@@ -36,6 +37,8 @@ GameModel::GameModel() {
 
 }
 
+
+// todo Cleanup
 GameModel::~GameModel() {
     // Delete frog
     delete m_frog;
@@ -59,13 +62,13 @@ GameModel::~GameModel() {
 
 void GameModel::spawnObstacles(int n) {
     // For now, manual spawns
-    Obstacle *obstacle1 = new Obstacle(50, 150, 30, 30, GameConfig::obstacleType::BIN);
-    Obstacle *obstacle2 = new Obstacle(120, 180, 30, 30, GameConfig::obstacleType::BIN);
-    Obstacle *obstacle3 = new Obstacle(230, 180, 30, 30, GameConfig::obstacleType::BIN);
+    // Obstacle *obstacle1 = new Obstacle(50, 150, 30, 30, GameConfig::obstacleType::BIN);
+    // Obstacle *obstacle2 = new Obstacle(120, 180, 30, 30, GameConfig::obstacleType::BIN);
+    // Obstacle *obstacle3 = new Obstacle(230, 180, 30, 30, GameConfig::obstacleType::BIN);
 
-    Obstacle::s_obstacleManager.append(obstacle1);
-    Obstacle::s_obstacleManager.append(obstacle2);
-    Obstacle::s_obstacleManager.append(obstacle3);
+    // Obstacle::s_obstacleManager.append(obstacle1);
+    // Obstacle::s_obstacleManager.append(obstacle2);
+    // Obstacle::s_obstacleManager.append(obstacle3);
 
 }
 
@@ -135,20 +138,20 @@ void GameModel::setFrogDirection(GameConfig::Direction direction){
 }
 
 
-// Checks if the new Frog coordinates will collide with any of the obstacles
-bool GameModel::checkObstacleCollision(Frog *frog, QPointF tempCoordinates){
-    // check for collision with Obstacles
-    foreach (Obstacle* obstacle, Obstacle::s_obstacleManager) {
-       bool isCollision = checkRectCollision(
-            tempCoordinates.x(), tempCoordinates.y(), frog->getWidth(), frog->getHeight(),
-            obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight()
-            );
-        if(isCollision){
-            return true;
-        }
-    }
-    return false;
-}
+// // Checks if the new Frog coordinates will collide with any of the obstacles
+// bool GameModel::checkObstacleCollision(Frog *frog, QPointF tempCoordinates){
+//     // check for collision with Obstacles
+//     foreach (Obstacle* obstacle, Obstacle::s_obstacleManager) {
+//        bool isCollision = checkRectCollision(
+//             tempCoordinates.x(), tempCoordinates.y(), frog->getWidth(), frog->getHeight(),
+//             obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight()
+//             );
+//         if(isCollision){
+//             return true;
+//         }
+//     }
+//     return false;
+// }
 
 
 // Checks if the new Frog coordinates will collide with any of the cars
@@ -165,6 +168,22 @@ bool GameModel::checkFrogCarCollision(QPointF tempFrogCoordinates, CarManager* c
     }
     return false;
 }
+
+
+bool GameModel::checkFrogObstacleCollision(QPointF tempFrogCoordinates, ObstacleManager* obstacleManager){
+    foreach (Obstacle* obstacle, obstacleManager->getObstacles()) {
+        bool isCollision = checkRectCollision(
+            tempFrogCoordinates.x(), tempFrogCoordinates.y(), GameConfig::FROG_WIDTH, GameConfig::FROG_HEIGHT,
+            obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight()
+            );
+        if(isCollision){
+            return true;
+        }
+    }
+    return false;
+}
+
+
 
 
 // // Checks if the new Frog coordinates will collide with any of the cars

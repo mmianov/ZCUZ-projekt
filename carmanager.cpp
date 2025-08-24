@@ -13,68 +13,6 @@ CarManager::CarManager() {
 }
 
 
-// TODO: delete or change
-void CarManager::readMapLayout(){
-    // Get layout from config
-    // QFile file(":/config/map_layout.json");
-    // if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
-    //     qWarning() << "Failed to open map layout.";
-    //     return;
-    // }
-
-    // // Read the file and handle errors
-    // QByteArray jsonData = file.readAll();
-    // QJsonParseError parseError;
-    // QJsonDocument doc = QJsonDocument::fromJson(jsonData, &parseError);
-    // file.close();
-
-    // if (parseError.error != QJsonParseError::NoError) {
-    //     qWarning() << "JSON parse error:" << parseError.errorString();
-    //     return;
-    // }
-
-    // if (!doc.isArray()) {
-    //     qWarning() << "Something went wrong: expected JSON array at top level.";
-    //     return;
-    // }
-
-    // QJsonArray mapArray = doc.array();
-
-    // // Get it in JSON format
-    // for (const QJsonValue &val : mapArray) {
-    //     if (!val.isObject()) continue;
-
-    //     QJsonObject row = val.toObject();
-    //     QString type = row["type"].toString();
-    //     QString location = row["location"].toString();
-    //     //int id = row["id"].toInt();
-
-    //     if (type != "lane") continue;
-
-    //     // Get car specifications
-    //     QJsonObject specs = row["specs"].toObject();
-
-    //     int carsLeft = specs["carsLeft"].toInt();
-    //     int speedLeft = specs["speedLeft"].toInt();
-
-    //     // Push data to m_lanes as struct to store it (to later use in spawn method)
-    //     m_lanes.push_back({
-    //         location, carsLeft, speedLeft, "LEFT"
-    //     });
-
-    //     int carsRight = specs["carsRight"].toInt();
-    //     int speedRight = specs["speedRight"].toInt();
-
-    //     m_lanes.push_back({
-    //         location, carsRight, speedRight, "RIGHT"
-    //     });
-    // }
-
-    // qDebug() << "[*] carManager.readMapLayout() finished";
-}
-
-
-
 void CarManager::spawnObjects(){
 
     foreach (int spawnPointYCoordinate, m_carSpawnYCoordinates) {
@@ -155,15 +93,15 @@ std::list<GameObjectObserver*> CarManager::getCarObservers(){
 
 
 
-std::list<Car*> CarManager::getCars(){
-    std::list<Car*> cars;
-    foreach (Car *car, m_cars) {
-        cars.push_back(car);
-    }
+// std::list<Car*> CarManager::getCars(){
+//     std::list<Car*> cars;
+//     foreach (Car *car, m_cars) {
+//         cars.push_back(car);
+//     }
 
-    // qDebug() << "rozmiar listy: " << cars.size();
-    return cars;
-}
+//     // qDebug() << "rozmiar listy: " << cars.size();
+//     return cars;
+// }
 
 
 /*

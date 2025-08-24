@@ -3,6 +3,8 @@
 #include "carmanager.h"
 #include "gameobjectobserver.h"
 #include "gamemap.h"
+#include "obstaclemanager.h"
+
 
 /*
 INFO 29.07.2025, 22:19
@@ -37,29 +39,16 @@ void Game::start(){
     levelDifficultyConfig currentConfig = map->getDifficultyConfig(map->getCurrentLevelDifficulty());
     std::vector<LaneConfig> lanes = map->getLanes();
     std::vector<int> carSpawnPoints = map->getRoadSpawnPoints();
+    std::vector<int> grassSpawnPoints = map->getGrassSpawnPoints();
 
 
-    // cel: potrzebuje narysować trawę oraz drogę na mapie
-    // 23.08: jest rysowanie drogi, ale 1) jest trochę bałagan z punktami na spawny. Najlepiej, aby punkty na spawny (zarówno
-    // road jak i grass) zostąły zaciągane z JSONa
     // 2) samochody mają dziwne hitboxy, coś jest nie tak -> naprawiony frog sprite, trzeba naprawić jeszcze samochodwe sprity
 
-    // poza tymi kwestiami, można dodać trawę i można przejść do przeszkód i boosterów
-
-
-
-
-
-
-
-
-
-
-    // Spawn necessary game objects (for now without spawning class)
     Frog *frog = new Frog();
     GameObjectObserver *frogObserver = new GameObjectObserver(frog->getX(), frog->getY(), 100, 50);
     frogObserver->setSprite(spriteMapper["frog"]);
     frog->attachObserver(frogObserver);
+    frog->getObserver()->setScale(0.75);
     m_view->addFrogToScene(frogObserver);
     m_frog = frog;
 
@@ -69,16 +58,43 @@ void Game::start(){
     carManager->setCarsSpawnCountRange(currentConfig.minCarsPerLane, currentConfig.maxCarsPerLane);
     carManager->setCarsSpeedRange(currentConfig.minSpeed, currentConfig.maxSpeed);
 
-
-    carManager->readMapLayout(); // delete
     carManager->spawnObjects();
     carManager->initObservers();
-    m_view->addCarsToScene(carManager->getCarObservers());
+    m_view->addObjectsToScene(carManager->getCarObservers());
     m_carManager = carManager;
 
 
-    std::vector<int> roadSpawnPoints = map->getRoadSpawnPoints();
-    m_view->addRoadToScene();
+    ObstacleManager *obstacleManager = new ObstacleManager();
+    obstacleManager->setYCoordinateObstacleSpawnPoints(grassSpawnPoints);
+    obstacleManager->setObstacleSpawnCountRange(currentConfig.minObstacles, currentConfig.maxObstacles);
+
+    obstacleManager->spawnObjects();
+    obstacleManager->initObservers();
+    m_view->addObjectsToScene(obstacleManager->getObstacleObservers());
+    m_obstacleManager = obstacleManager;
+
+    // booster manager
+
+
+
+
+    std::vector<int> roadRenderCoordinates = map->getRoadRenderCoordinates();
+    m_view->addTextureToScene(roadRenderCoordinates, ":/assets/Road4.png", true);
+
+    std::vector<int> grassRenderCoordinates = map->getGrassRenderCoordinates();
+    qDebug() << "Grass Render Coordinates: " << grassRenderCoordinates;
+    //m_view->addTextureToScene(grassRenderCoordinates, ":/assets/Grass.png");
+    // to może do usunięcia - trawa jest renderowana jako background
+
+
+    qDebug() << "grassSpawnPoints: " << grassSpawnPoints;
+
+
+
+
+
+
+
     //qDebug() << roadSpawnPoints;
 
     // [1] DO ZROBIENIA: aktualizacja metod w GameModel odpowiadających za kolizje i update
@@ -140,39 +156,20 @@ void Game::start(){
 
 
 
-    // Spawn Cards (todo: change for spawning classes/dispachers)
-    //m_model->spawnCars(3);
-    //m_model->spawnObstacles(3);
-
-
-    // foreach (Car *car, m_carManager->getCars()) {
-    //     qDebug() << "Car speed: " << car->getSpeed();
-    // }
-
-
 }
 
 void Game::callUpdate(float deltaTime){
 
     // Handle Frog Logic
     QPointF tempFrogCoordinates = m_frog->prepareMove(deltaTime);
-    // Check Frog for collisions with Cars
     if(GameModel::checkFrogCarCollision(tempFrogCoordinates, m_carManager)){
-        // If hit, move Frog to the starting position (at least for now)
         m_frog->move(QPointF(
             GameConfig::FROG_STARTING_X,
             GameConfig::FROG_STARTING_Y));
     }
-    else{
+    else if(!GameModel::checkFrogObstacleCollision(tempFrogCoordinates, m_obstacleManager)){
         m_frog->move(tempFrogCoordinates);
     }
-
-    // TODO: finish when Obstacle Manager is done
-    // // Check if the new Frog position collides with any Obstacles
-    // else if(!checkObstacleCollision(tempFrogCoordinates)){
-    //     // If no Obstacles in the way, move Frog
-    //     frog->move(tempFrogCoordinates);
-    // }
 
     m_carManager->updateObjects(deltaTime);
 

@@ -1,7 +1,11 @@
 #include "gameutils.h"
+#include <random>
+#include "gameconfig.h"
+
+
 
 GameUtils::GameUtils() {}
-#include <random>
+
 
 
 
@@ -45,6 +49,28 @@ QString GameUtils::getRandomCarSpriteKey(bool goingLeft) {
 
     QString color = colors[distrib(gen)];
     return goingLeft ? color + "_left" : color + "_right";
+}
+
+
+QString GameUtils::getObstacleSpriteKey(GameConfig::obstacleType type) {
+    switch (type) {
+    case GameConfig::obstacleType::BARRIER:
+        return "obstacle_barrier";
+    case GameConfig::obstacleType::CONE:
+        return "obstacle_cone";
+    }
+}
+
+
+GameConfig::obstacleType GameUtils::getRandomObstacleType() {
+    static std::random_device rd;
+    static std::mt19937 gen(rd());
+
+    constexpr int N = 2;
+    std::uniform_int_distribution<> distrib(0, N - 1);
+
+    int choice = distrib(gen);
+    return static_cast<GameConfig::obstacleType>(choice);
 }
 
 

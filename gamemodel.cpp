@@ -6,6 +6,8 @@
 #include "gameobjectobserver.h"
 #include "carmanager.h"
 #include "obstaclemanager.h"
+#include "boostermanager.h"
+
 
 // UPDATE: GameModel wil be the main logic of the game, as in where things can move etc, BUT
 // will not be doing the moving itself, it will be delegated to managers
@@ -40,22 +42,22 @@ GameModel::GameModel() {
 
 // todo Cleanup
 GameModel::~GameModel() {
-    // Delete frog
-    delete m_frog;
+    // // Delete frog
+    // delete m_frog;
 
-    // Delete all Obstacles
-    foreach (Obstacle* obstacle, Obstacle::s_obstacleManager) {
-        delete obstacle;
-    }
-    // Clear the list after deleting
-    Obstacle::s_obstacleManager.clear();
+    // // Delete all Obstacles
+    // foreach (Obstacle* obstacle, Obstacle::s_obstacleManager) {
+    //     delete obstacle;
+    // }
+    // // Clear the list after deleting
+    // Obstacle::s_obstacleManager.clear();
 
-    // Delete all cars
-    foreach (Car* car, Car::s_carsManager) {
-        delete car;
-    }
-    // Clear the list after deleting
-    Car::s_carsManager.clear(); // Clear the list after deleting
+    // // Delete all cars
+    // foreach (Car* car, Car::s_carsManager) {
+    //     delete car;
+    // }
+    // // Clear the list after deleting
+    // Car::s_carsManager.clear(); // Clear the list after deleting
 }
 
 // Spawning methods
@@ -122,14 +124,14 @@ void GameModel::updateFrog(Frog *frog, float deltaTime){
 }
 
 void GameModel::updateCars(float deltaTime) {
-    foreach (Car *car, Car::s_carsManager) {
-        // Get the Car position that would be set after this update
-        QPointF tempCarCoordinates = car->prepareMove(deltaTime);
-        // Check rules for handling the Car in given position to get its new position
-        QPointF newCarPosition = checkAndSetCarPosition(tempCarCoordinates);
-        // move the Car to its new position
-        car->move(newCarPosition);
-    }
+    // foreach (Car *car, Car::s_carsManager) {
+    //     // Get the Car position that would be set after this update
+    //     QPointF tempCarCoordinates = car->prepareMove(deltaTime);
+    //     // Check rules for handling the Car in given position to get its new position
+    //     QPointF newCarPosition = checkAndSetCarPosition(tempCarCoordinates);
+    //     // move the Car to its new position
+    //     car->move(newCarPosition);
+    // }
 
 }
 
@@ -182,6 +184,21 @@ bool GameModel::checkFrogObstacleCollision(QPointF tempFrogCoordinates, Obstacle
     }
     return false;
 }
+
+void GameModel::checkFrogBoosterCollision(QPointF tempFrogCoordinates, BoosterManager* boosterManager){
+    foreach (Booster* booster, boosterManager->getBoosters()) {
+        bool isCollision = checkRectCollision(
+            tempFrogCoordinates.x(), tempFrogCoordinates.y(), GameConfig::FROG_WIDTH, GameConfig::FROG_HEIGHT,
+            booster->getX(), booster->getY(), booster->getWidth(), booster->getHeight()
+            );
+        if(isCollision){
+            booster->setIfCurrentlyUsed(true);
+            booster->move(QPointF(GameConfig::BOOSTER_HIDE_X, GameConfig::BOOSTER_HIDE_Y));
+            //qDebug() << "booster moved";
+        }
+    }
+}
+
 
 
 

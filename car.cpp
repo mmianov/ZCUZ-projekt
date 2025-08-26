@@ -2,7 +2,6 @@
 #include <Qt>
 #include <qbrush.h>
 
-QList<Car*> Car::s_carsManager;
 
 QPointF Car::prepareMove(float deltaTime){
     int direction = (m_direction == GameConfig::Direction::LEFT) ? -1 : 1;

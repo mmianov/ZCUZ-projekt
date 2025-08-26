@@ -13,9 +13,8 @@ class Car : public GameObject
         QPointF prepareMove(float deltaTime) override;
         void move(QPointF coordinates) override;
 
-        static QList<Car*> s_carsManager;
-
         const int getSpeed() {return m_speed;}
+        void setSpeed(int speed){m_speed = speed;}
         const GameConfig::Direction getDirection() {return m_direction;}
 
     private:

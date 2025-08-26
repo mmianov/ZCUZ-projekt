@@ -13,7 +13,6 @@ public:
     void move(QPointF coordinates) override;
     QPointF prepareMove(float deltaTime) override;
 
-    static QList<Obstacle*> s_obstacleManager;
     const GameConfig::obstacleType getType(){return m_type;}
 
 private:

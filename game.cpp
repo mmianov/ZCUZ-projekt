@@ -4,6 +4,7 @@
 #include "gameobjectobserver.h"
 #include "gamemap.h"
 #include "obstaclemanager.h"
+#include "boostermanager.h"
 
 
 /*
@@ -73,87 +74,32 @@ void Game::start(){
     m_view->addObjectsToScene(obstacleManager->getObstacleObservers());
     m_obstacleManager = obstacleManager;
 
-    // booster manager
+
+    BoosterManager *boosterManager = new BoosterManager();
+    boosterManager->setYCoordinateBoosterSpawnPoints(grassSpawnPoints);
+    boosterManager->setBoosterSpawnCountRange(currentConfig.minBoosters, currentConfig.maxBoosters);
+
+    boosterManager->spawnObjects();
+    boosterManager->initObservers();
+    m_view->addObjectsToScene(boosterManager->getBoosterObservers());
+    m_boosterManager = boosterManager;
 
 
+    // boostery trwają do "przejścia poziomu", potem jest reset do default wartości
+
+    // następnie logika gry: score, lives <- TODO
+    // 1) zliczanie żyć żaby
+    // 2) przejście na koniec mapy -> new level -> score + 1
+    // 3) reload poziomów
+    // 4) dodać dziedziczenie na potrzeby projektu
+
+
+    // następnie ekran z wyborem poziomów i przyciskiem play
+    // następnie HUD z wyświetleniem żyć, wyników i aktywnych boosterów
 
 
     std::vector<int> roadRenderCoordinates = map->getRoadRenderCoordinates();
     m_view->addTextureToScene(roadRenderCoordinates, ":/assets/Road4.png", true);
-
-    std::vector<int> grassRenderCoordinates = map->getGrassRenderCoordinates();
-    qDebug() << "Grass Render Coordinates: " << grassRenderCoordinates;
-    //m_view->addTextureToScene(grassRenderCoordinates, ":/assets/Grass.png");
-    // to może do usunięcia - trawa jest renderowana jako background
-
-
-    qDebug() << "grassSpawnPoints: " << grassSpawnPoints;
-
-
-
-
-
-
-
-    //qDebug() << roadSpawnPoints;
-
-    // [1] DO ZROBIENIA: aktualizacja metod w GameModel odpowiadających za kolizje i update
-    //  -> jak zrobić frog->update() nie przekazując carManagera na potrzeby detekcji kolizji? a może właśnie przekazać?...
-    // FIX: na ten moment logika jest częściowo w Game: może potem się to zmieni
-
-
-    // [2] DO ZROBIENIA: nie spawnują się samochody, pewnie jest coś nie tak z czytaniem mapy albo spawnowaniem
-    // FIX: spawnuja sie, był problem z update()
-
-    // [3] DO ZROBIENIA: samochody się nie updatuja
-    // jak będa sie już updatować: trzeba dokońycz spawn z pliku JSON -> DONE
-    // FIX: był za mały speed
-
-    // current: ogarnięcie ładowania ulicy i trawy, potem spawny samochodów i kolor + asset żaby i drzew + boosterów
-
-
-
-
-
-
-
-    // [5] DO ZROBIENIA: sprawdzenie kolizji i ogólnie cleanup carManagera: jeśli okej, iść dalej z obstacle i booster
-
-
-
-
-
-    // [STWORZENIE MAPY]
-    // init mapGenerator
-    // mapGenerator.init() : tworzy mape
-
-    // [INICJALIZACJA OBIEKTÓW GRY]
-    // init frogManager: tworzy żabę
-
-    // init carManager
-    // init obstacleManager
-    // init boosterManager
-
-    // carManager.spawnCars() : tworzy obiekty samochodów, które przechowuje, umieszcza je na mapie
-    // obstacleManager.spawnObstacles()
-    // boosterManager.spawnBoosters()
-
-    // [INICJALIZACJA OBSERWATORÓW]
-    // init frogObserver
-    // frogManager.attach(frogObserver)
-
-    // init carManagerObserver
-    // carManager.attach(carManagerObserver)
-
-    // [...]
-
-    // [INICJALIZACJA GAME SCENE]
-    // [!] pytanie: czy jeśli observer będzie dodany do sceny, a potem update() zmieni jego x,y, to czy to się samo odświeży?
-    // view.addFrog(frogObserver) : GameView posiada liste <list> l_observers do której dodaje
-    // view.addCars(carManagerObserver)
-    // [...]
-
-
 
 
 }
@@ -171,7 +117,33 @@ void Game::callUpdate(float deltaTime){
         m_frog->move(tempFrogCoordinates);
     }
 
+    // Handle Car update
     m_carManager->updateObjects(deltaTime);
+
+    // Handle Booster usage
+    GameModel::checkFrogBoosterCollision(tempFrogCoordinates, m_boosterManager);
+    m_boosterManager->setActiveBoosters();
+    foreach (GameConfig::boosterType activeBooster, m_boosterManager->getActiveBoosterTypes()) {
+        if(activeBooster == GameConfig::boosterType::HEART) {
+            qDebug() << "HEART booster collected!";
+            m_frog->setLives(m_frog->getLives()+1);
+            m_boosterManager->removeActiveBooster(activeBooster);
+        }
+        if(activeBooster == GameConfig::boosterType::LIGHTNING) {
+            qDebug() << "LIGHTNING booster collected!";
+            m_frog->setSpeed(GameConfig::FROG_BOOST_SPEED);
+            m_boosterManager->removeActiveBooster(activeBooster);
+        }
+
+        if(activeBooster == GameConfig::boosterType::SLOW) {
+            qDebug() << "SLOW booster collected!";
+            m_carManager->setCarsSpeed(GameConfig::CAR_SLOWDOWN_SPEED);
+            m_boosterManager->removeActiveBooster(activeBooster);
+        }
+    }
+
+    // TODO: jeśli żaba się rozwali to zresetuj boosty ?? albo może dopiero na koniec poziomu?
+
 
 }
 
@@ -181,32 +153,12 @@ void Game::callRender(){
     foreach (GameObjectObserver *carObserver, m_carManager->getCarObservers()) {
         carObserver->draw();
     }
+
+    foreach (GameObjectObserver *boosterObserver, m_boosterManager->getBoosterObservers()) {
+        boosterObserver->draw();
+    }
 }
 
-/*
-void callUpdate(deltaTime) {
-    frogManager.update(): każdy z updatów zmienia wartości logiczne i notyfikuje obserwatora
-    carManager.update()
-    obstacleManager.update()
-    boosterManager.update()
-    [...]
-
-}
-
-void callRender(){
-    frogObserver.draw()
-    [..]
-}
-
-
-    m_model->update(deltaTime);
-    ZAMIANA na: game.callUpdate()
-
-    m_view->render();
-    ZAMIANA na: game.callRender()
-
-
-*/
 
 void Game::receiveControllerFrogInput(GameConfig::Direction direction){
     m_frog->setDirection(direction);
@@ -225,5 +177,4 @@ void Game::registerView(GameView *view){
 // TODO: docelowo, spawn to może być oddzielna klasa, a GameModel to będzie sama logika/kolizje albo jakiś spinacz ALBO wgl wywale : D
 
 
-// GameObject
 

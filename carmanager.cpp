@@ -92,6 +92,12 @@ std::list<GameObjectObserver*> CarManager::getCarObservers(){
 }
 
 
+void CarManager::setCarsSpeed(int speed) {
+    foreach (Car *car, m_cars) {
+        car->setSpeed(speed);
+    }
+}
+
 
 // std::list<Car*> CarManager::getCars(){
 //     std::list<Car*> cars;

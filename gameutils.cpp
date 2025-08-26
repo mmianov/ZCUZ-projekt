@@ -8,7 +8,7 @@ GameUtils::GameUtils() {}
 
 
 
-
+// change name to not include car
 std::vector<int> GameUtils::getRandomXCarCoordinate(int laneWidth, int carsInLane, int objectWidth) {
     std::vector<int> spawnPoints;
 
@@ -32,6 +32,22 @@ std::vector<int> GameUtils::getRandomXCarCoordinate(int laneWidth, int carsInLan
     return spawnPoints;
 }
 
+
+std::vector<int> GameUtils::getRandomXCoordinates(int laneWidth, int objectsCount, int objectWidth) {
+    std::vector<int> spawnPoints;
+
+    static std::random_device rd;
+    static std::mt19937 gen(rd());
+
+    std::uniform_int_distribution<> distrib(0, laneWidth - objectWidth);
+
+    for (int i = 0; i < objectsCount; i++) {
+        int x = distrib(gen);
+        spawnPoints.push_back(x);
+    }
+
+    return spawnPoints;
+}
 
 
 QString GameUtils::getRandomCarSpriteKey(bool goingLeft) {
@@ -58,8 +74,27 @@ QString GameUtils::getObstacleSpriteKey(GameConfig::obstacleType type) {
         return "obstacle_barrier";
     case GameConfig::obstacleType::CONE:
         return "obstacle_cone";
+    default: return "obstacle_barrier";
     }
+
 }
+
+
+QString GameUtils::getBoosterSpriteKey(GameConfig::boosterType type) {
+    switch (type) {
+    case GameConfig::boosterType::LIGHTNING:
+        return "booster_lightning";
+    case GameConfig::boosterType::HEART:
+        return "booster_heart";
+    case GameConfig::boosterType::SLOW:
+        return "booster_slow";
+    default: return "booster_heart";
+    }
+
+}
+
+
+
 
 
 GameConfig::obstacleType GameUtils::getRandomObstacleType() {
@@ -72,6 +107,20 @@ GameConfig::obstacleType GameUtils::getRandomObstacleType() {
     int choice = distrib(gen);
     return static_cast<GameConfig::obstacleType>(choice);
 }
+
+
+GameConfig::boosterType GameUtils::getRandomBoosterType() {
+    static std::random_device rd;
+    static std::mt19937 gen(rd());
+
+    constexpr int N = 3;
+    std::uniform_int_distribution<> distrib(0, N - 1);
+
+    int choice = distrib(gen);
+    return static_cast<GameConfig::boosterType>(choice);
+}
+
+
 
 
 int GameUtils::getRandomValue(int a, int b){

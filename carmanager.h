@@ -37,6 +37,8 @@ public:
         m_carsMaxSpeed = carsMaxSpeed;
     }
 
+    void setCarsSpeed(int speed);
+
 private:
     std::vector<int> m_carSpawnYCoordinates;
     int m_carsMinSpawnCount;

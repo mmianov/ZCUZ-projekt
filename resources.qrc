@@ -13,5 +13,8 @@
         <file>frog2.png</file>
         <file>Grass.png</file>
         <file>city-pack.png</file>
+        <file>Coin2.png</file>
+        <file>heart.png</file>
+        <file>lightning.png</file>
     </qresource>
 </RCC>

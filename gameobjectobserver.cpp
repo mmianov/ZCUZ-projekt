@@ -17,6 +17,9 @@ QMap<QString, SpriteInfo> spriteMapper = {
     { "frog", { ":/assets/Frog.png", 0, 20, 55, 48 } },
     { "obstacle_barrier", { ":/assets/city-pack.png", 400, 131, 16, 13 } },
     { "obstacle_cone", { ":/assets/city-pack.png", 497, 131, 14, 13 } },
+    { "booster_slow", { ":/assets/Coin2.png", 0, 0, 34, 44 } },
+    { "booster_heart", { ":/assets/heart.png", 0, 0, 32, 32 } },
+    { "booster_lightning", { ":/assets/lightning.png", 0, 0, 32, 32 } },
     { "TODO",      { ":/xxx", 0, 0, 128, 256 } },
 };
 

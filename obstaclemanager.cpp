@@ -10,7 +10,7 @@ void ObstacleManager::spawnObjects(){
     foreach (int spawnPointYCoordinate, m_obsacleSpawnYCoordinates) {
         int obstacleNum = GameUtils::getRandomValue(m_obstaclesMinSpawnCount, m_obstaclesMaxSpawnCount);
 
-        std::vector<int> xSpawnPoints = GameUtils::getRandomXCarCoordinate(GameConfig::GAME_UNITS_WIDTH, obstacleNum, GameConfig::CAR_WIDTH);
+        std::vector<int> xSpawnPoints = GameUtils::getRandomXCarCoordinate(GameConfig::GAME_UNITS_WIDTH, obstacleNum, GameConfig::OBSTACLE_WIDTH);
 
         foreach (int xSpawnPoint, xSpawnPoints) {
 
@@ -23,9 +23,8 @@ void ObstacleManager::spawnObjects(){
                                              obstacleType);
             m_obstacles.append(obstacle);
         }
-
-    qDebug() << "[*] obstacleManager.spawnObjects() finished";
     }
+    qDebug() << "[*] obstacleManager.spawnObjects() finished";
 }
 
 
@@ -35,8 +34,6 @@ void ObstacleManager::updateObjects(float deltaTime){
 
 
 void ObstacleManager::initObservers(){
-    qDebug() << "init";
-
     foreach (Obstacle *obstacle, m_obstacles) {
         GameObjectObserver *obstacleObserver = new GameObjectObserver(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
         QString spriteKey = GameUtils::getObstacleSpriteKey(obstacle->getType());

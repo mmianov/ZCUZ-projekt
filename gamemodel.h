@@ -6,6 +6,7 @@
 #include "frog.h"
 #include "carmanager.h"
 #include "obstaclemanager.h"
+#include "boostermanager.h"
 
 class GameModel {
 public:
@@ -29,6 +30,7 @@ public:
     //static bool checkObstacleCollision(Frog *frog, QPointF temp_coordinates);
     static bool checkFrogCarCollision(QPointF tempFrogCoordinates, CarManager *carManager);
     static bool checkFrogObstacleCollision(QPointF tempFrogCoordinates, ObstacleManager* obstacleManager);
+    static void checkFrogBoosterCollision(QPointF tempFrogCoordinates, BoosterManager* boosterManager);
     static QPointF checkAndSetCarPosition(QPointF temp_coordinates); //todo: change to camelCase
 
 

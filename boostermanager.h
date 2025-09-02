@@ -26,6 +26,7 @@ public:
     std::list<GameObjectObserver*> getBoosterObservers();
     void setActiveBoosters();
     std::list<GameConfig::boosterType> getActiveBoosterTypes(){return m_activeBoosterTypes;}
+    void clearActiveBoosterTypes(){m_activeBoosterTypes.clear();}
     void removeActiveBooster(GameConfig::boosterType type);
 
     void setBoosterSpawnCountRange(int boosterMinSpawnCount, int boosterMaxSpawnCount) {
@@ -34,6 +35,8 @@ public:
     }
 
     void setYCoordinateBoosterSpawnPoints(std::vector<int> spawnPoints) {m_boostersSpawnYCoordinates = spawnPoints;}
+    std::vector<int> getYCoordinateBoosterSpawnPoints(){return m_boostersSpawnYCoordinates;}
+    void changeBoosters();
 
 
 

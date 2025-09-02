@@ -24,6 +24,7 @@ public:
     void receiveControllerFrogInput(GameConfig::Direction direction);
 
 private:
+    int m_level = 1;
     GameModel *m_model;
     GameView *m_view;
 
@@ -33,9 +34,8 @@ private:
     ObstacleManager *m_obstacleManager;
     BoosterManager *m_boosterManager;
 
-    // std::string carsManager; // class to spawn and manage cars
-    // std::string obstacleManager; // class to spawn and manage obstacles
-    // std::string boosterManager; // class to spawn and manage boosters
+    bool checkLevelFinished();
+    void reloadMap();
 
 };
 

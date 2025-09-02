@@ -94,9 +94,31 @@ std::list<GameObjectObserver*> CarManager::getCarObservers(){
 
 void CarManager::setCarsSpeed(int speed) {
     foreach (Car *car, m_cars) {
+        // remember speed from before the change
+        car->setTempSpeed(car->getSpeed());
+        // change speed
         car->setSpeed(speed);
     }
 }
+
+void CarManager::restoreCarsSpeed(){
+    foreach (Car *car, m_cars) {
+        car->setSpeed(car->getTempSpeed());
+    }
+}
+
+
+// void CarManager::spawnAdditionalCar(int speed, GameConfig::Direction direction, int xSpawnPoint, int ySpawnPoint){
+//     {
+//         Car *car = new Car(xSpawnPoint, spawnPointYCoordinate - GameConfig::SPACE_BETWEEN_CARS,
+//                            GameConfig::CAR_WIDTH,
+//                            GameConfig::CAR_HEIGHT,
+//                            carsLeftSpeed,
+//                            GameConfig::Direction::LEFT);
+//         m_cars.append(car);
+//         qDebug() << "Car spawned: " << car->getX() << "," << car->getY() << ", direction RIGHT, speed " << car->getSpeed();
+//     }
+// }
 
 
 // std::list<Car*> CarManager::getCars(){

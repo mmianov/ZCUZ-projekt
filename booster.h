@@ -14,6 +14,10 @@ public:
     QPointF prepareMove(float deltaTime) override;
     bool getIfCurrentlyUsed() {return m_isCurrentlyUsed;}
     void setIfCurrentlyUsed(bool state){m_isCurrentlyUsed = state;}
+    void setNewXPosition(int x) {m_x = x;}
+    void setYPosition(int y){m_y = y;}
+    void setType(GameConfig::boosterType type){m_type = type;}
+    void setSize(int width, int height){m_width = width; m_height = height;}
 
     const GameConfig::boosterType getType(){return m_type;}
 

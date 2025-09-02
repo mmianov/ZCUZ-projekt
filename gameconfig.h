@@ -46,10 +46,13 @@ public:
     static const int FROG_STARTING_Y = GAME_UNITS_HEIGHT - FROG_HEIGHT;
     static const int FROG_BOOST_SPEED = 400;
 
+    static const int LEVELS_TO_INCREASE_DIFFICULTY = 2;
+
     static const int CAR_WIDTH = 100;
     static const int CAR_HEIGHT= 50;
     static const int SPACE_BETWEEN_CARS = 70;
     static const int CAR_SLOWDOWN_SPEED = 100;
+    static const int CAR_LEVEL_INCREASE_SPEED = 25;
 
     static const int OBSTACLE_WIDTH = 45;
     static const int OBSTACLE_HEIGHT = 45;

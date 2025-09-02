@@ -38,6 +38,9 @@ public:
     }
 
     void setCarsSpeed(int speed);
+    void restoreCarsSpeed();
+
+    //void spawnAdditionalCar(int speed, GameConfig::Direction direction, int xSpawnPoint, int ySpawnPoint);
 
 private:
     std::vector<int> m_carSpawnYCoordinates;

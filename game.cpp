@@ -85,14 +85,6 @@ void Game::start(){
     m_boosterManager = boosterManager;
 
 
-    // boostery trwają do "przejścia poziomu", potem jest reset do default wartości
-
-    // następnie logika gry: score, lives <- TODO
-    // 1) zliczanie żyć żaby
-    // 2) przejście na koniec mapy -> new level -> score + 1
-    // 3) reload poziomów
-    // 4) dodać dziedziczenie na potrzeby projektu
-
 
     // następnie ekran z wyborem poziomów i przyciskiem play
     // następnie HUD z wyświetleniem żyć, wyników i aktywnych boosterów
@@ -109,9 +101,11 @@ void Game::callUpdate(float deltaTime){
     // Handle Frog Logic
     QPointF tempFrogCoordinates = m_frog->prepareMove(deltaTime);
     if(GameModel::checkFrogCarCollision(tempFrogCoordinates, m_carManager)){
+        m_frog->setLives(m_frog->getLives()-1);
         m_frog->move(QPointF(
             GameConfig::FROG_STARTING_X,
             GameConfig::FROG_STARTING_Y));
+        qDebug() << "Frog lives: " << m_frog->getLives();
     }
     else if(!GameModel::checkFrogObstacleCollision(tempFrogCoordinates, m_obstacleManager)){
         m_frog->move(tempFrogCoordinates);
@@ -124,10 +118,11 @@ void Game::callUpdate(float deltaTime){
     GameModel::checkFrogBoosterCollision(tempFrogCoordinates, m_boosterManager);
     m_boosterManager->setActiveBoosters();
     foreach (GameConfig::boosterType activeBooster, m_boosterManager->getActiveBoosterTypes()) {
-        if(activeBooster == GameConfig::boosterType::HEART) {
+        if(activeBooster == GameConfig::boosterType::HEART && m_frog->getLives() < 3) {
             qDebug() << "HEART booster collected!";
-            m_frog->setLives(m_frog->getLives()+1);
+            m_frog->setLives(m_frog->getLives() + 1);
             m_boosterManager->removeActiveBooster(activeBooster);
+            qDebug() << "Frog lives: " << m_frog->getLives();
         }
         if(activeBooster == GameConfig::boosterType::LIGHTNING) {
             qDebug() << "LIGHTNING booster collected!";
@@ -142,8 +137,16 @@ void Game::callUpdate(float deltaTime){
         }
     }
 
-    // TODO: jeśli żaba się rozwali to zresetuj boosty ?? albo może dopiero na koniec poziomu?
+    // Handle Level logic
+    if (checkLevelFinished()) {
+        m_level++;
+        reloadMap();
 
+        qDebug() << "Current level:" << m_level;
+        m_frog->move(QPointF(
+            GameConfig::FROG_STARTING_X,
+            GameConfig::FROG_STARTING_Y));
+    }
 
 }
 
@@ -162,6 +165,40 @@ void Game::callRender(){
 
 void Game::receiveControllerFrogInput(GameConfig::Direction direction){
     m_frog->setDirection(direction);
+}
+
+
+bool Game::checkLevelFinished(){
+    if(m_frog->getY() < 0) {
+        qDebug() << "Level Finished";
+        return true;
+    }
+    return false;
+}
+
+void Game::reloadMap(){
+
+    m_boosterManager->clearActiveBoosterTypes();
+    m_boosterManager->changeBoosters();
+    m_carManager->restoreCarsSpeed();
+
+    m_frog->setSpeed(GameConfig::FROG_SPEED);
+
+    if (m_level % GameConfig::LEVELS_TO_INCREASE_DIFFICULTY == 0) {
+        foreach (int ySpawnPoint, m_obstacleManager->getYCoordinateObstacleSpawnPoints()) {
+            Obstacle *newObstacle = m_obstacleManager->spawnAdditionalObstacle(ySpawnPoint);
+            GameObjectObserver *newObserver = m_obstacleManager->initSingleObserver(newObstacle);
+            m_view->addObjectsToScene(std::list<GameObjectObserver*>{newObserver});
+        }
+    }
+
+    foreach (Car *car, m_carManager->getCars()) {
+        car->setSpeed(car->getSpeed() + GameConfig::CAR_LEVEL_INCREASE_SPEED);
+    }
+
+
+
+
 }
 
 

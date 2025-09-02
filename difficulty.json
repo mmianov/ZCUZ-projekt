@@ -1,7 +1,7 @@
 {
   "Easy": {
     "min_cars_per_lane": 1,
-    "max_cars_per_lane": 1,
+    "max_cars_per_lane": 3,
     "min_speed": 120,
     "max_speed": 200,
     "min_boosters": 0,

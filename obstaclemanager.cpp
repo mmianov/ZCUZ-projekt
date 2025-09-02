@@ -52,3 +52,30 @@ std::list<GameObjectObserver*> ObstacleManager::getObstacleObservers(){
     return obstacleObservers;
 }
 
+
+Obstacle* ObstacleManager::spawnAdditionalObstacle(int ySpawnPoint){
+
+    int xSpawnPoint = GameUtils::getRandomXCarCoordinate(GameConfig::GAME_UNITS_WIDTH, 1, GameConfig::OBSTACLE_WIDTH).front();
+    GameConfig::obstacleType obstacleType =  GameUtils::getRandomObstacleType();
+    auto size = GameConfig::getObstacleSize(obstacleType);
+    int offset = (obstacleType == GameConfig::obstacleType::CONE) ? 10 : 0;
+
+    Obstacle *obstacle = new Obstacle(xSpawnPoint, ySpawnPoint + offset,
+                                      size.width, size.height,
+                                      obstacleType);
+    m_obstacles.append(obstacle);
+    return obstacle;
+
+    qDebug() << "[*] obstacleManager.spawnAdditionalObstacle() finished (" << obstacle->getX() << ", " << obstacle->getY() << ")";
+}
+
+
+GameObjectObserver* ObstacleManager::initSingleObserver(Obstacle *obstacle){
+    GameObjectObserver *obstacleObserver = new GameObjectObserver(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
+    QString spriteKey = GameUtils::getObstacleSpriteKey(obstacle->getType());
+    obstacleObserver->setSprite(spriteMapper[spriteKey]);
+    obstacle->attachObserver(obstacleObserver);
+
+    return obstacleObserver;
+}
+

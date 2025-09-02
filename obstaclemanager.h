@@ -22,6 +22,10 @@ public:
     }
 
     void setYCoordinateObstacleSpawnPoints(std::vector<int> spawnPoints) {m_obsacleSpawnYCoordinates = spawnPoints;}
+    std::vector<int> getYCoordinateObstacleSpawnPoints(){return m_obsacleSpawnYCoordinates;}
+
+    Obstacle* spawnAdditionalObstacle(int ySpawnPoint);
+    GameObjectObserver* initSingleObserver(Obstacle* obstacle);
 
 private:
     std::vector<int> m_obsacleSpawnYCoordinates;

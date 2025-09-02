@@ -22,6 +22,7 @@ void BoosterManager::spawnObjects(){
                                            size.width, size.height,
                                            boosterType);
             m_boosters.append(booster);
+            qDebug() << "booster spawned at: " << booster->getX() << ", " << booster->getY();
     }
     qDebug() << "[*] boosterManager.spawnObjects() finished";
     }
@@ -78,5 +79,33 @@ void BoosterManager::removeActiveBooster(GameConfig::boosterType type) {
     m_activeBoosterTypes.remove(type);
 }
 
+
+
+void BoosterManager::changeBoosters(){
+    // change type and change position
+    foreach (Booster *booster, m_boosters) {
+        // change Booster type
+        GameConfig::boosterType boosterType =  GameUtils::getRandomBoosterType();
+        booster->setType(boosterType);
+
+        // change Booster type sprite key
+        QString spriteKey = GameUtils::getBoosterSpriteKey(booster->getType());
+        booster->getObserver()->setSprite(spriteMapper[spriteKey]);
+
+        // adjust size
+        auto size = GameConfig::getBoosterSize(boosterType);
+        booster->setSize(size.width, size.height);
+
+        // change x,y position to a new random position and adjust y offset
+        int xSpawnPoint = GameUtils::getRandomXCoordinates(GameConfig::GAME_UNITS_WIDTH, 1, GameConfig::BOOSTER_WIDTH).front();
+        int index = GameUtils::getRandomValue(0, getYCoordinateBoosterSpawnPoints().size() - 1);
+        int ySpawnPoint = getYCoordinateBoosterSpawnPoints()[index];
+        int offset = (boosterType == GameConfig::boosterType::LIGHTNING) ? 10 : 0;
+
+        booster->move(QPointF(xSpawnPoint, ySpawnPoint - offset));
+        qDebug() << "booster moved to: " << booster->getX() << ", " <<  ySpawnPoint - offset;
+
+    }
+}
 
 

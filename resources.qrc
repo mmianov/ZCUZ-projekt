@@ -16,5 +16,6 @@
         <file>Coin2.png</file>
         <file>heart.png</file>
         <file>lightning.png</file>
+        <file>red-flag.png</file>
     </qresource>
 </RCC>

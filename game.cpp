@@ -84,7 +84,11 @@ void Game::start(){
     m_view->addObjectsToScene(boosterManager->getBoosterObservers());
     m_boosterManager = boosterManager;
 
+    // zliczanie wyników (tekst)
+    // zliczanie żyć żaby (tekst)
 
+    // restart gry (game over)
+    // zmiana poziomu gry
 
     // następnie ekran z wyborem poziomów i przyciskiem play
     // następnie HUD z wyświetleniem żyć, wyników i aktywnych boosterów
@@ -102,6 +106,7 @@ void Game::callUpdate(float deltaTime){
     QPointF tempFrogCoordinates = m_frog->prepareMove(deltaTime);
     if(GameModel::checkFrogCarCollision(tempFrogCoordinates, m_carManager)){
         m_frog->setLives(m_frog->getLives()-1);
+        m_view->updateLives(m_frog->getLives());
         m_frog->move(QPointF(
             GameConfig::FROG_STARTING_X,
             GameConfig::FROG_STARTING_Y));
@@ -121,6 +126,7 @@ void Game::callUpdate(float deltaTime){
         if(activeBooster == GameConfig::boosterType::HEART && m_frog->getLives() < 3) {
             qDebug() << "HEART booster collected!";
             m_frog->setLives(m_frog->getLives() + 1);
+            m_view->updateLives(m_frog->getLives());
             m_boosterManager->removeActiveBooster(activeBooster);
             qDebug() << "Frog lives: " << m_frog->getLives();
         }
@@ -140,6 +146,7 @@ void Game::callUpdate(float deltaTime){
     // Handle Level logic
     if (checkLevelFinished()) {
         m_level++;
+        m_view->updateLevel(m_level);
         reloadMap();
 
         qDebug() << "Current level:" << m_level;

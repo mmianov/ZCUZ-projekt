@@ -4,30 +4,28 @@
 #include <QGraphicsView>
 #include <QGraphicsScene>
 #include <QGraphicsRectItem>
-#include "gamemodel.h"
 #include "gameobjectobserver.h"
 
 
 class GameView : public QGraphicsView {
 public:
     GameView(QWidget *parent = nullptr);
-    void render();
-    void drawFrog();
-    void drawCars();
-    void drawObstacles();
 
-    void addObserver(GameObjectObserver *observer);
-    void removeObserver(GameObjectObserver *observer);
-    void callObservers();
+    void updateLives(int lives);
+    void updateLevel(int level);
 
     void addFrogToScene(GameObjectObserver *frogObserver);
-    void addObjectsToScene(std::list<GameObjectObserver*> carObservers);
+    void addObjectsToScene(std::list<GameObjectObserver*> objectObservers);
     void addTextureToScene(std::vector<int> textureRenderCoordinates, QString textureFilename, bool rotate = false);
-    // TODO addObstaclesToScene() oraz addBoostersToScene
 
 
 private:
+    QGraphicsTextItem * m_livesText;
+    QGraphicsTextItem * m_levelText;
     QGraphicsScene m_scene;
+
+    void initLivesDisplay();
+    void initLevelDisplay();
 };
 
 #endif // GAME_VIEW_H

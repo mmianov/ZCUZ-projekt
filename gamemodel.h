@@ -3,7 +3,6 @@
 
 #include <QRectF>
 #include <QVector>
-#include "frog.h"
 #include "carmanager.h"
 #include "obstaclemanager.h"
 #include "boostermanager.h"
@@ -23,9 +22,6 @@ public:
     static void checkFrogBoosterCollision(QPointF tempFrogCoordinates, BoosterManager* boosterManager);
     static QPointF checkAndSetCarPosition(QPointF temp_coordinates);
 
-
-private:
-    Frog *m_frog;
 };
 
 #endif // GAME_MODEL_H

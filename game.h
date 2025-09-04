@@ -6,18 +6,18 @@
 #include "frog.h"
 #include "obstaclemanager.h"
 #include "boostermanager.h"
+#include "gamemap.h"
 
 
 class Game
 {
+
 public:
-    Game(GameModel *model, GameView *view)
-        : m_model(model), m_view(view){}
-    //Game();
-    void registerModel(GameModel *model);
-    void registerView(GameView *view);
+    Game(GameModel *model, GameView *view);
 
     void start();
+    void handleGameOver();
+    void restartGame();
 
     void callUpdate(float deltaTime);
     void callRender();
@@ -25,10 +25,11 @@ public:
 
 private:
     int m_level = 1;
+    bool m_isGameOver = false;
     GameModel *m_model;
     GameView *m_view;
 
-
+    GameMap *m_map;
     Frog *m_frog;
     CarManager *m_carManager;
     ObstacleManager *m_obstacleManager;

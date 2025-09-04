@@ -7,43 +7,32 @@
 #include "boostermanager.h"
 
 
-/*
-INFO 29.07.2025, 22:19
 
-- przerobiona jest logika gry: wszystko przechodzi przez Game
-- Game inicjalizuje obiekty, obserwatorów
-- Game ma View: na początku View dodaje obiekty do sceny, a potem Obserwatorzy już sami, po callRender, updatują pozycje przez setPos
-- controller woła Game w callUpdate() i callRender() (zammieniki poprzedniej wersji)
-- DO ZROBIENIA: po kolei to co poniżej: tworzenie mapy i managerowie (dispatchers) obietków
-- DO ZROBIENIA: jak już to będzie siedzieć, trzeba przepisać logikę gry z GameModel: docelowo ta klasa może mieć jakieś mega ogólne rzeczy, a spawny,
-kolizje itp. to będzie już w oddzielnych klasach pewnie
-- DO ZROBIENIA: ogarnąć też setDirection w kontrolerze, wcześniej to info dawał do modelu, teraz trzeba będzie jakoś to zmienić (przekazać np.
-w stylu game.updateFrog -> niby okej, ale mało elegnackie, może np. to będzie triggerować cały update znowu? to z kolei zasobożerne) -> DONE
-- DO ZROBIENIA: zmienić, aby GameObject nie dziedzyczł już po QGraphicsRectItem -> DONE
-- DO ZROBIENIA: destroy() w GameManagerze
-- uwspólnić QList i std::list
-- uwspólnić qWarning/throw w przypadku ładowania JSONa
-*/
+Game::Game(GameModel *model, GameView *view)
+    : m_model(model), m_view(view), m_map(nullptr), m_frog(nullptr), m_carManager(nullptr),
+    m_obstacleManager(nullptr), m_boosterManager(nullptr) {
+}
 
 
+/**
+ * @brief Starts the game by initializing the map and its configurations.
+ *
+ */
 void Game::start(){
 
-    // generacja mapy tutaj
-    // change map to be a member
     GameMap *map = new GameMap();
     map->loadLevelDifficultyConfig(":/config/difficulty.json");
     map->loadMapLayoutConfig(":/config/map_specs.json");
+    m_map = map;
 
     map->setCurrentLevelDifficulty(DifficultyType::Easy);
     map->debug_printDifficultyConfig(map->getCurrentLevelDifficulty());
 
-    levelDifficultyConfig currentConfig = map->getDifficultyConfig(map->getCurrentLevelDifficulty());
-    std::vector<LaneConfig> lanes = map->getLanes();
-    std::vector<int> carSpawnPoints = map->getRoadSpawnPoints();
-    std::vector<int> grassSpawnPoints = map->getGrassSpawnPoints();
+    levelDifficultyConfig currentConfig = m_map->getDifficultyConfig(m_map->getCurrentLevelDifficulty());
+    std::vector<LaneConfig> lanes = m_map->getLanes();
+    std::vector<int> carSpawnPoints = m_map->getRoadSpawnPoints();
+    std::vector<int> grassSpawnPoints = m_map->getGrassSpawnPoints();
 
-
-    // 2) samochody mają dziwne hitboxy, coś jest nie tak -> naprawiony frog sprite, trzeba naprawić jeszcze samochodwe sprity
 
     Frog *frog = new Frog();
     GameObjectObserver *frogObserver = new GameObjectObserver(frog->getX(), frog->getY(), 100, 50);
@@ -84,33 +73,37 @@ void Game::start(){
     m_view->addObjectsToScene(boosterManager->getBoosterObservers());
     m_boosterManager = boosterManager;
 
-    // zliczanie wyników (tekst)
-    // zliczanie żyć żaby (tekst)
-
-    // restart gry (game over)
-    // zmiana poziomu gry
-
-    // następnie ekran z wyborem poziomów i przyciskiem play
-    // następnie HUD z wyświetleniem żyć, wyników i aktywnych boosterów
-
-
-    std::vector<int> roadRenderCoordinates = map->getRoadRenderCoordinates();
+    std::vector<int> roadRenderCoordinates = m_map->getRoadRenderCoordinates();
     m_view->addTextureToScene(roadRenderCoordinates, ":/assets/Road4.png", true);
-
-
 }
 
+/**
+ * @brief Updates the game state for a single frame.
+ *
+ * This method is called every game loop iteration and handles
+ * all game logic updates, including frog movement, collision
+ * checks, booster effects and level progress.
+ *
+ * @param deltaTime Time elapsed since last update
+ */
 void Game::callUpdate(float deltaTime){
+
+    if (m_isGameOver) return;
 
     // Handle Frog Logic
     QPointF tempFrogCoordinates = m_frog->prepareMove(deltaTime);
     if(GameModel::checkFrogCarCollision(tempFrogCoordinates, m_carManager)){
         m_frog->setLives(m_frog->getLives()-1);
         m_view->updateLives(m_frog->getLives());
+
+        if (m_frog->getLives() <= 0) {
+            handleGameOver();
+            return;
+        }
+
         m_frog->move(QPointF(
             GameConfig::FROG_STARTING_X,
             GameConfig::FROG_STARTING_Y));
-        qDebug() << "Frog lives: " << m_frog->getLives();
     }
     else if(!GameModel::checkFrogObstacleCollision(tempFrogCoordinates, m_obstacleManager)){
         m_frog->move(tempFrogCoordinates);
@@ -124,20 +117,16 @@ void Game::callUpdate(float deltaTime){
     m_boosterManager->setActiveBoosters();
     foreach (GameConfig::boosterType activeBooster, m_boosterManager->getActiveBoosterTypes()) {
         if(activeBooster == GameConfig::boosterType::HEART && m_frog->getLives() < 3) {
-            qDebug() << "HEART booster collected!";
             m_frog->setLives(m_frog->getLives() + 1);
             m_view->updateLives(m_frog->getLives());
             m_boosterManager->removeActiveBooster(activeBooster);
-            qDebug() << "Frog lives: " << m_frog->getLives();
         }
         if(activeBooster == GameConfig::boosterType::LIGHTNING) {
-            qDebug() << "LIGHTNING booster collected!";
             m_frog->setSpeed(GameConfig::FROG_BOOST_SPEED);
             m_boosterManager->removeActiveBooster(activeBooster);
         }
 
         if(activeBooster == GameConfig::boosterType::SLOW) {
-            qDebug() << "SLOW booster collected!";
             m_carManager->setCarsSpeed(GameConfig::CAR_SLOWDOWN_SPEED);
             m_boosterManager->removeActiveBooster(activeBooster);
         }
@@ -149,7 +138,6 @@ void Game::callUpdate(float deltaTime){
         m_view->updateLevel(m_level);
         reloadMap();
 
-        qDebug() << "Current level:" << m_level;
         m_frog->move(QPointF(
             GameConfig::FROG_STARTING_X,
             GameConfig::FROG_STARTING_Y));
@@ -157,6 +145,11 @@ void Game::callUpdate(float deltaTime){
 
 }
 
+/**
+ * @brief Calls drawing method on observers for moveable objects.
+ *
+ * @note Boosters are considered moveable objects because after picking them up their position changes to outside the map.
+ */
 void Game::callRender(){
     m_frog->getObserver()->draw();
 
@@ -170,11 +163,19 @@ void Game::callRender(){
 }
 
 
+/**
+ * @brief Receives Frog direction from GameController.
+ * @param direction - direction as defined in GameConfig.
+ */
 void Game::receiveControllerFrogInput(GameConfig::Direction direction){
     m_frog->setDirection(direction);
 }
 
 
+/**
+ * @brief Checks if Frog is above the map to finish current level.
+ * @return true if level finished, false otherwise
+ */
 bool Game::checkLevelFinished(){
     if(m_frog->getY() < 0) {
         qDebug() << "Level Finished";
@@ -183,6 +184,14 @@ bool Game::checkLevelFinished(){
     return false;
 }
 
+
+/**
+ * @brief Reloads map for new level.
+ *
+ * This method clears current Boosters, reloads booster position and type, restores Car speed if cars were slowed,
+ * sets Frog speed, spawns new Obstacles and increases speed of each Car.
+ *
+ */
 void Game::reloadMap(){
 
     m_boosterManager->clearActiveBoosterTypes();
@@ -204,21 +213,50 @@ void Game::reloadMap(){
     }
 
 
-
-
 }
 
 
-void Game::registerModel(GameModel *model){
-    m_model = model;
+/**
+ * @brief Calls GameView 'Game Over' screen and sets m_isGameOver to true.
+ */
+void Game::handleGameOver() {
+    if (m_isGameOver) return;
+    m_isGameOver = true;
+    m_view->showGameOverScreen([this]() { restartGame(); });
 }
 
-void Game::registerView(GameView *view){
-    m_view = view;
+/**
+ * @brief Resets the game for player to play from the beginning.
+ *
+ * This method sets level to 1, reset frog lives, position speed to default values, clears and changed boosters and sets random speed
+ * (as specified in config file) for all cars.
+ *
+ * @note Currently, carManager calls resetCarsSpeed() which means speed of each Car will be different from the first game
+ * where all cars going in the same direction had the same speed.
+ *
+ */
+void Game::restartGame() {
+    // reset level
+    m_level = 1;
+    m_view->updateLevel(1);
+
+    // reset frog
+    m_frog->setLives(GameConfig::FROG_LIVES);
+    m_view->updateLives(GameConfig::FROG_LIVES);
+
+    m_frog->setSpeed(GameConfig::FROG_SPEED);
+    m_frog->move(QPointF(GameConfig::FROG_STARTING_X, GameConfig::FROG_STARTING_Y));
+
+    // clear boosters
+    m_boosterManager->clearActiveBoosterTypes();
+    m_boosterManager->changeBoosters();
+
+    // reset car speed
+    m_carManager->resetCarsSpeed();
+
+    m_isGameOver = false;
 }
 
-
-// TODO: docelowo, spawn to może być oddzielna klasa, a GameModel to będzie sama logika/kolizje albo jakiś spinacz ALBO wgl wywale : D
 
 
 

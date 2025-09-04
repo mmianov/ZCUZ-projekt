@@ -5,6 +5,11 @@
 #include <Qt>
 #include <qbrush.h>
 #include <QRectF>
+#include <QVBoxLayout>
+#include <QLabel>
+#include <QComboBox>
+#include <QPushButton>
+#include <QGraphicsProxyWidget>
 
 GameView::GameView(QWidget *parent) // parent widget could be deleted?
     : QGraphicsView(parent) {
@@ -108,6 +113,52 @@ void GameView::addTextureToScene(std::vector<int> textureRenderCoordinates, QStr
     }
 
 }
+
+
+
+void GameView::showGameOverScreen(std::function<void()> restartCallback) {
+    // Remove previous items if they exist (to prevent program crash over trying to delete a deleted object)
+    if (m_gameOverText) {
+        m_scene.removeItem(m_gameOverText);
+        m_gameOverText = nullptr;
+    }
+    if (m_restartButtonProxy) {
+        m_scene.removeItem(m_restartButtonProxy);
+        m_restartButtonProxy = nullptr;
+    }
+
+    // Game Over text
+    m_gameOverText = m_scene.addText("GAME OVER", QFont("Arial", 48, QFont::Bold));
+    m_gameOverText->setDefaultTextColor(Qt::white);
+    m_gameOverText->setPos(GameConfig::GAME_SCREEN_WIDTH / 2 - 200,
+                           GameConfig::GAME_SCREEN_HEIGHT / 2 - 100);
+    m_gameOverText->setZValue(2000);
+
+    // Restart button
+    QPushButton* restartButton = new QPushButton("Play again");
+    restartButton->setFixedSize(120, 50);
+
+    m_restartButtonProxy = m_scene.addWidget(restartButton);
+    m_restartButtonProxy->setZValue(2000);
+    m_restartButtonProxy->setPos(GameConfig::GAME_SCREEN_WIDTH / 2 - 60,
+                                 GameConfig::GAME_SCREEN_HEIGHT / 2);
+
+    // Connect button to restart callback
+    connect(restartButton, &QPushButton::clicked, [this, restartCallback]() {
+        if (m_gameOverText) {
+            m_scene.removeItem(m_gameOverText);
+            m_gameOverText = nullptr;
+        }
+        if (m_restartButtonProxy) {
+            m_scene.removeItem(m_restartButtonProxy);
+            m_restartButtonProxy = nullptr;
+        }
+        restartCallback();
+    });
+}
+
+
+
 
 
 

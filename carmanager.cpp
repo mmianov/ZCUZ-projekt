@@ -107,6 +107,14 @@ void CarManager::restoreCarsSpeed(){
     }
 }
 
+void CarManager::resetCarsSpeed(){
+    foreach (Car *car, m_cars) {
+        int carSpeed = GameUtils::getRandomValue(m_carsMinSpeed, m_carsMaxSpeed);
+        car->setSpeed(carSpeed);
+    }
+}
+
+
 
 // void CarManager::spawnAdditionalCar(int speed, GameConfig::Direction direction, int xSpawnPoint, int ySpawnPoint){
 //     {

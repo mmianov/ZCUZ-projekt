@@ -39,6 +39,7 @@ public:
 
     void setCarsSpeed(int speed);
     void restoreCarsSpeed();
+    void resetCarsSpeed();
 
     //void spawnAdditionalCar(int speed, GameConfig::Direction direction, int xSpawnPoint, int ySpawnPoint);
 

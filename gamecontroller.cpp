@@ -2,11 +2,20 @@
 #include <QApplication>
 #include "game.h"
 
+/**
+ * @brief Constructs a GameController
+ *
+ * Installs an event filter on the view to capture keyboard input and starts
+ * a timer to run the game loop at around 60 FPS.
+ *
+ * @param game - pointer to the Game instance to control
+ * @param view - pointer to the GameView instance
+ */
 GameController::GameController(Game *game, GameView *view)
     : m_game(game), m_view(view) {
     m_view->installEventFilter(this);
 
-    // Make it run around 60 FPS
+    // make it run around 60 FPS
     m_timer.setInterval(16);
     m_timer.start();
     m_elapsedTimer.start();
@@ -14,7 +23,12 @@ GameController::GameController(Game *game, GameView *view)
     connect(&m_timer, &QTimer::timeout, this, &GameController::updateGame);
 }
 
-// Game loop
+/**
+ * @brief Performs one iteration of the game loop
+ *
+ * Calculates delta time since last update, reads pressed keys to determine
+ * frog movement, sends input to the game, and updates and renders the game.
+ */
 void GameController::updateGame() {
     float deltaTime = m_elapsedTimer.elapsed() / 1000.0f;
     m_elapsedTimer.restart();
@@ -32,7 +46,15 @@ void GameController::updateGame() {
     m_game->callRender();
 }
 
-// Event handling
+/**
+ * @brief Event filter to handle key press and release events
+ *
+ * Captures input events from the view. Updates internal key state tracking.
+ *
+ * @param obj - the object receiving the event
+ * @param event - the event to filter
+ * @return true if the event was handled, false otherwise
+ */
 bool GameController::eventFilter(QObject *obj, QEvent *event) {
     if (event->type() == QEvent::KeyPress) {
         handleKeyPress(static_cast<QKeyEvent *>(event));
@@ -46,67 +68,26 @@ bool GameController::eventFilter(QObject *obj, QEvent *event) {
 }
 
 
+/**
+ * @brief Handles a key press event
+ *
+ * Adds the pressed key to the internal set of currently pressed keys.
+ *
+ * @param event - pointer to the key event
+ */
 void GameController::handleKeyPress(QKeyEvent *event) {
     m_pressedKeys.insert(event->key());
 }
 
+/**
+ * @brief Handles a key release event
+ *
+ * Removes the released key from the internal set of currently pressed keys.
+ *
+ * @param event - pointer to the key event
+ */
 void GameController::handleKeyRelease(QKeyEvent *event) {
     m_pressedKeys.remove(event->key());
 }
 
 
-
-// LEGACY
-
-/*
-#include "gamecontroller.h"
-#include <QApplication>
-
-GameController::GameController(GameModel *model, GameView *view)
-    : m_model(model), m_view(view) {
-    m_view->installEventFilter(this);
-
-    // Make it run around 60 FPS
-    m_timer.setInterval(16);
-    m_timer.start();
-    m_elapsedTimer.start();
-
-    connect(&m_timer, &QTimer::timeout, this, &GameController::updateGame);
-}
-
-// Game loop
-void GameController::updateGame() {
-    float deltaTime = m_elapsedTimer.elapsed() / 1000.0f;
-    m_elapsedTimer.restart();
-
-    m_model->update(deltaTime);
-    m_view->render();
-}
-
-// Event handling
-bool GameController::eventFilter(QObject *obj, QEvent *event) {
-    if (event->type() == QEvent::KeyPress) {
-        handleKeyPress(static_cast<QKeyEvent *>(event));
-        return true;
-    }
-    return QObject::eventFilter(obj, event);
-}
-
-// Key press handling
-void GameController::handleKeyPress(QKeyEvent *event) {
-    int dx = 0, dy = 0;
-    GameConfig::Direction direction;
-
-    switch (event->key()) {
-    case Qt::Key_W: direction = GameConfig::Direction::UP; break;
-    case Qt::Key_S: direction = GameConfig::Direction::DOWN; break;
-    case Qt::Key_A: direction = GameConfig::Direction::LEFT; break;
-    case Qt::Key_D: direction = GameConfig::Direction::RIGHT; break;
-    default:
-        direction = GameConfig::Direction::STILL;
-    }
-    m_model->setFrogDirection(direction);
-}
-
-
-*/

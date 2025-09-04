@@ -4,6 +4,9 @@
 #include "gameobject.h"
 #include "gameconfig.h"
 
+/**
+ * @brief Class responsible for representing Obstacle objects in the game
+ */
 class Obstacle : public GameObject
 {
 public:

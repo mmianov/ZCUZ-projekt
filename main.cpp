@@ -13,8 +13,6 @@ int main(int argc, char *argv[]) {
 
     GameController controller(&game, &view);
 
-    // game->registerView(&view);
-    // game->registerModel(&model); //do usunięcia po zastąpieniu funkcji Modelu w Game??
     game.start();
     view.show();
     return app.exec();

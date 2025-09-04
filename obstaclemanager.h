@@ -3,7 +3,9 @@
 #include "gameobjectmanager.h"
 #include "obstacle.h"
 
-
+/**
+ * @brief Class responsible for managing Obstacle objects, including spawning obstacles and updating their values.
+ */
 class ObstacleManager : public GameObjectManager
 {
 public:

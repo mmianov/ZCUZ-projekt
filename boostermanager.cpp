@@ -61,7 +61,7 @@ void BoosterManager::updateObjects(float deltaTime){
 
 /**
  * @brief Gets observers from all the Boosters in m_boosters.
- * @return
+ * @return vector of pointers to GameObjectObserver
  */
 std::list<GameObjectObserver*> BoosterManager::getBoosterObservers(){
     std::list<GameObjectObserver*> boosterObservers;

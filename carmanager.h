@@ -13,7 +13,9 @@ struct LaneCarConfig {
 };
 
 
-
+/**
+ * @brief Class responsible for managing Car objects, including spawning Cars and updating their values.
+ */
 class CarManager : public GameObjectManager
 {
 public:
@@ -41,7 +43,6 @@ public:
     void restoreCarsSpeed();
     void resetCarsSpeed();
 
-    //void spawnAdditionalCar(int speed, GameConfig::Direction direction, int xSpawnPoint, int ySpawnPoint);
 
 private:
     std::vector<int> m_carSpawnYCoordinates;

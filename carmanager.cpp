@@ -13,6 +13,13 @@ CarManager::CarManager() {
 }
 
 
+/**
+ * @brief Spawns Car object according to defined max and min values.
+ *
+ * Cars going left and right each get a random spawn count and speed, according to configuration. They are spawned on random X positions
+ * with Y coordinates defined in configuration file (as Road). Spawned Cars are appended to m_cars vector.
+ *
+ */
 void CarManager::spawnObjects(){
 
     foreach (int spawnPointYCoordinate, m_carSpawnYCoordinates) {
@@ -51,25 +58,23 @@ void CarManager::spawnObjects(){
 }
 
 
+/**
+ * @brief Updates the position of each Car object
+ * @param deltaTime - time elapsed since last update
+ */
 void CarManager::updateObjects(float deltaTime){
     foreach (Car *car, m_cars) {
-        // Get the Car position that would be set after this update
         QPointF tempCarCoordinates = car->prepareMove(deltaTime);
-        //qDebug() << tempCarCoordinates;
-        // Check rules for handling the Car in given position to get its new position
         QPointF newCarPosition = GameModel::checkAndSetCarPosition(tempCarCoordinates);
-        //qDebug() << newCarPosition;
-        // move the Car to its new position
         car->move(newCarPosition);
-       // qDebug() << "Car position: " << car->getX() << ", " << car->getY();
-        // call observer
-        //car->notify();
     }
 
 }
 
 
-
+/**
+ * @brief Initializes observers for Car objects.
+ */
 void CarManager::initObservers(){
     foreach (Car *car, m_cars) {
         GameObjectObserver *carObserver = new GameObjectObserver(car->getX(), car->getY(), car->getWidth(), car->getWidth());
@@ -82,7 +87,10 @@ void CarManager::initObservers(){
 }
 
 
-// Get all Observers for Cars held my CarManager
+/**
+ * @brief Gets observers from all the Cars in m_cars.
+ * @return
+ */
 std::list<GameObjectObserver*> CarManager::getCarObservers(){
     std::list<GameObjectObserver*> carObservers;
     foreach (Car *car, m_cars) {
@@ -92,6 +100,12 @@ std::list<GameObjectObserver*> CarManager::getCarObservers(){
 }
 
 
+/**
+ * @brief Sets speed for Car objects.
+ * @param speed - speed to set the Car speed to.
+ *
+ * @note tempSpeed is here so that the Car can go back to its previous speed after slow-down booster effect.
+ */
 void CarManager::setCarsSpeed(int speed) {
     foreach (Car *car, m_cars) {
         // remember speed from before the change
@@ -101,12 +115,18 @@ void CarManager::setCarsSpeed(int speed) {
     }
 }
 
+/**
+ * @brief Restores speed of each Car object to the value set in tempSpeed
+ */
 void CarManager::restoreCarsSpeed(){
     foreach (Car *car, m_cars) {
         car->setSpeed(car->getTempSpeed());
     }
 }
 
+/**
+ * @brief Sets speed of each Car to random value from configuration range.
+ */
 void CarManager::resetCarsSpeed(){
     foreach (Car *car, m_cars) {
         int carSpeed = GameUtils::getRandomValue(m_carsMinSpeed, m_carsMaxSpeed);
@@ -115,93 +135,3 @@ void CarManager::resetCarsSpeed(){
 }
 
 
-
-// void CarManager::spawnAdditionalCar(int speed, GameConfig::Direction direction, int xSpawnPoint, int ySpawnPoint){
-//     {
-//         Car *car = new Car(xSpawnPoint, spawnPointYCoordinate - GameConfig::SPACE_BETWEEN_CARS,
-//                            GameConfig::CAR_WIDTH,
-//                            GameConfig::CAR_HEIGHT,
-//                            carsLeftSpeed,
-//                            GameConfig::Direction::LEFT);
-//         m_cars.append(car);
-//         qDebug() << "Car spawned: " << car->getX() << "," << car->getY() << ", direction RIGHT, speed " << car->getSpeed();
-//     }
-// }
-
-
-// std::list<Car*> CarManager::getCars(){
-//     std::list<Car*> cars;
-//     foreach (Car *car, m_cars) {
-//         cars.push_back(car);
-//     }
-
-//     // qDebug() << "rozmiar listy: " << cars.size();
-//     return cars;
-// }
-
-
-/*
-void GameModel::updateCars(float deltaTime) {
-    foreach (Car *car, Car::s_carsManager) {
-        // Get the Car position that would be set after this update
-        QPointF tempCarCoordinates = car->prepareMove(deltaTime);
-        // Check rules for handling the Car in given position to get its new position
-        QPointF newCarPosition = checkAndSetCarPosition(tempCarCoordinates);
-        // move the Car to its new position
-        car->move(newCarPosition);
-    }
-
-}
-
-*/
-
-
-/*
->>> Jak mogą wyglądać spawny?
-
-Klasa MapGenerator będzie generować layout poziomu na początku, np:
-
-[
-  { "type": "Grass", "obstacles": 4, boosters: 0 },
-  { "type": "Lane", "direction": "Right", "speed": 2.0 },
-  { "type": "Lane", "direction": "Left",  "speed": 1.5 },
-  { "type": "Grass", "obstacles": 2, boosters: 1 },
-  { "type": "Lane", "direction": "Right", "speed": 2.2 },
-  { "type": "Lane", "direction": "Left",  "speed": 2.0 },
-  { "type": "Grass", "obstacles": 3, boosters: 0 },
-  { "type": "Lane", "direction": "Right", "speed": 1.8 },
-  { "type": "Lane", "direction": "Left",  "speed": 2.1 },
-  { "type": "Grass", "obstacles": 0, boosters: 0 }
-]
-
-To będzie zaczytywane do "pamięci" gry jako m_mapLayout czy coś podobnego
-
-Następnie każdy Manager podczas spawnu będzie to parsował i czytał swoje dane
-
-
-
-
-*/
-
-
-/*
-void GameModel::spawnCars(int n){
-    // For now, manual spawns
-    Car *car1 = new Car(-50 , 100,
-                        GameConfig::CAR_WIDTH,
-                        GameConfig::CAR_HEIGHT,
-                        GameConfig::CAR_SPEED,
-                        GameConfig::Direction::RIGHT);
-
-    Car *car2 = new Car(-50 , 150,
-                        GameConfig::CAR_WIDTH,
-                        GameConfig::CAR_HEIGHT,
-                        GameConfig::CAR_SPEED,
-                        GameConfig::Direction::LEFT);
-
-    Car::s_carsManager.append(car1);
-    Car::s_carsManager.append(car2);
-
-}
-
- */

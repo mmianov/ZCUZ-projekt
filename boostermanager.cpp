@@ -5,7 +5,13 @@
 
 BoosterManager::BoosterManager() {}
 
-
+/**
+ * @brief Spawns Booster object according to defined max and min values.
+ *
+ * Boosters are spawned at random X coordinates and can overlap, Y spawn coodinates are defined in configuration file.
+ * Each Booster is given a random type.
+ *
+ */
 void BoosterManager::spawnObjects(){
     foreach (int spawnPointYCoordinate, m_boostersSpawnYCoordinates) {
         int boosterNum = GameUtils::getRandomValue(m_boostersMinSpawnCount, m_boostersMaxSpawnCount);
@@ -29,6 +35,9 @@ void BoosterManager::spawnObjects(){
 }
 
 
+/**
+ * @brief Initializes observers for Car objects.
+ */
 void BoosterManager::initObservers(){
     foreach (Booster *booster, m_boosters) {
         GameObjectObserver *boosterObserver = new GameObjectObserver(booster->getX(), booster->getY(), booster->getWidth(), booster->getHeight());
@@ -39,11 +48,21 @@ void BoosterManager::initObservers(){
 }
 
 
+/**
+ * @brief Updates the position of each Booster object
+ * @param deltaTime - time elapsed since last update
+ *
+ * @note Currently not in use, implemented because BoosterManager inherits from abstract class.
+ */
 void BoosterManager::updateObjects(float deltaTime){
     qDebug() << "update";
 }
 
 
+/**
+ * @brief Gets observers from all the Boosters in m_boosters.
+ * @return
+ */
 std::list<GameObjectObserver*> BoosterManager::getBoosterObservers(){
     std::list<GameObjectObserver*> boosterObservers;
     foreach (Booster *booster, m_boosters) {
@@ -53,12 +72,14 @@ std::list<GameObjectObserver*> BoosterManager::getBoosterObservers(){
 }
 
 
+/**
+ * @brief Checks all Boosters to see if any got activated. If so, adds given boosterType to m_activeBoosterTypes.
+ */
 void BoosterManager::setActiveBoosters(){
     foreach (Booster *booster, m_boosters) {
         // if booster is active and is not yet in m_activeBoosterTypes
         if(booster->getIfCurrentlyUsed() && !checkIfBoosterActive(booster->getType())){
             m_activeBoosterTypes.push_back(booster->getType());
-            //qDebug() << "Booster pushed to m_activeBoosterTypes";
             // deactivate the flag on Booster object to avoid storing it every update
             booster->setIfCurrentlyUsed(false);
         }
@@ -66,6 +87,11 @@ void BoosterManager::setActiveBoosters(){
 }
 
 
+/**
+ * @brief Checks if given boosterType is already active.
+ * @param type - boosterType as defined in GameConfig
+ * @return true if active, false otherwise
+ */
 bool BoosterManager::checkIfBoosterActive(GameConfig::boosterType type){
     foreach (GameConfig::boosterType activeBoosterType, m_activeBoosterTypes) {
         if(type == activeBoosterType) {
@@ -75,12 +101,18 @@ bool BoosterManager::checkIfBoosterActive(GameConfig::boosterType type){
     return false;
 }
 
+/**
+ * @brief Removes given boosterType from m_activeBoosterTypes
+ * @param type - boosterType as defined in GameConfig
+ */
 void BoosterManager::removeActiveBooster(GameConfig::boosterType type) {
     m_activeBoosterTypes.remove(type);
 }
 
 
-
+/**
+ * @brief Changes type and position of each Booster.
+ */
 void BoosterManager::changeBoosters(){
     // change type and change position
     foreach (Booster *booster, m_boosters) {
@@ -103,7 +135,7 @@ void BoosterManager::changeBoosters(){
         int offset = (boosterType == GameConfig::boosterType::LIGHTNING) ? 10 : 0;
 
         booster->move(QPointF(xSpawnPoint, ySpawnPoint - offset));
-        qDebug() << "booster moved to: " << booster->getX() << ", " <<  ySpawnPoint - offset;
+        //qDebug() << "booster moved to: " << booster->getX() << ", " <<  ySpawnPoint - offset;
 
     }
 }

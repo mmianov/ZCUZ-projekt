@@ -15,7 +15,6 @@ public:
     Frog();
     void move(QPointF coordinates) override;
     QPointF prepareMove(float deltaTime) override;
-    void update(float deltaTime);
 
     const int getSpeed(){return m_speed;}
     const int getLives(){return m_lives;}

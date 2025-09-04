@@ -55,10 +55,5 @@ GameObjectObserver* Frog::getObserver(){
 }
 
 
-void Frog::update(float deltaTime){
-    //QPointF tempFrogCoordinates = prepareMove(deltaTime);
-    GameModel::updateFrog(this, deltaTime);
-    //notify();
-}
 
 

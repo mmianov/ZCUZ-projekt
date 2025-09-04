@@ -84,7 +84,7 @@ void Game::start(){
  * all game logic updates, including frog movement, collision
  * checks, booster effects and level progress.
  *
- * @param deltaTime Time elapsed since last update
+ * @param deltaTime - time elapsed since last update
  */
 void Game::callUpdate(float deltaTime){
 

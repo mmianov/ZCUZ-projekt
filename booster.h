@@ -4,6 +4,9 @@
 #include "gameobject.h"
 #include "gameconfig.h"
 
+/**
+ * @brief Class responsible for representing Booster objects in the game.
+ */
 class Booster : public GameObject
 {
 public:

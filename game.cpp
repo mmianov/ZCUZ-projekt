@@ -15,7 +15,7 @@ Game::Game(GameModel *model, GameView *view)
 
 
 /**
- * @brief Starts the game by initializing the map and its configurations.
+ * @brief Starts the game by initializing the map and its configurations as well as all the objects in the game.
  *
  */
 void Game::start(){

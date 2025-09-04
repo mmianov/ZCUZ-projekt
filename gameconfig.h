@@ -12,6 +12,9 @@ struct BoosterSize {
     int height;
 };
 
+/**
+ * @brief Class responsible for holding constant data and enums for the game.
+ */
 class GameConfig
 {
 public:
@@ -20,7 +23,7 @@ public:
         LEFT, UP, RIGHT, DOWN, STILL
     };
 
-    enum class frogState{ // TODO: maybe delete?
+    enum class frogState{
         GRASS, ROAD
     };
 

@@ -2,9 +2,6 @@
 #include "gameconfig.h"
 #include <Qt>
 #include <qbrush.h>
-#include "gameobjectobserver.h"
-#include "gamemodel.h"
-
 
 Frog::Frog() {
     m_height = GameConfig::FROG_HEIGHT;
@@ -20,6 +17,12 @@ Frog::Frog() {
     qDebug() << "Created frog at: " << m_x<<":"<<m_y;
 }
 
+
+/**
+ * @brief Prepares the position of the Frog in the next frame.
+ * @param deltaTime - time elapsed since last update
+ * @return QPointF with coordinates of where the Frog would be
+ */
 QPointF Frog::prepareMove(float deltaTime){
     int temp_x = m_x;
     int temp_y = m_y;
@@ -39,7 +42,12 @@ QPointF Frog::prepareMove(float deltaTime){
     return QPointF(temp_x, temp_y);
 }
 
-// todo: change deltaTime to be double
+/**
+ * @brief Moves the Frog to specified coordinates
+ * @param coordinates - QPointF with X and Y coordinates to move the Frog to
+ *
+ * @note Calling this method notifies object observer about the changes.
+ */
 void Frog::move(QPointF coordinates) {
     m_x = coordinates.x();
     m_y = coordinates.y();
@@ -49,10 +57,7 @@ void Frog::move(QPointF coordinates) {
     setDirection(GameConfig::Direction::STILL);
 }
 
-// maybe add this to GameObject?
-GameObjectObserver* Frog::getObserver(){
-    return m_observer;
-}
+
 
 
 

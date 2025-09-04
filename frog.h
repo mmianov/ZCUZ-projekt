@@ -5,10 +5,10 @@
 #include "gameconfig.h"
 #include <QPointF>
 #include "gameobject.h"
-#include "gameobjectobserver.h"
 
-
-
+/**
+ * @brief Class responsible for representing Frog objects in the game.
+ */
 class Frog : public GameObject
 {
 public:
@@ -20,7 +20,7 @@ public:
     const int getLives(){return m_lives;}
     const GameConfig::Direction getDirection(){return m_direction;}
     const GameConfig::frogState getState(){return m_state;}
-    GameObjectObserver* getObserver();
+
 
     void setSpeed(int speed){m_speed = speed;}
     void setLives(int lives){m_lives = lives;}
@@ -33,7 +33,7 @@ private:
     int m_speed;
     int m_lives;
     GameConfig::Direction m_direction;
-    GameConfig::frogState m_state; // todo: handle this in game logic upon collisions
+    GameConfig::frogState m_state;
 
 
 };

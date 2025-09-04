@@ -7,6 +7,11 @@
 
 GameMap::GameMap() {}
 
+/**
+ * @brief Maps string lane type to corresponding LaneType struct
+ * @param str - lane type as string
+ * @return LaneType as defined in GameConfig
+ */
 static LaneType stringToLaneType(const QString& str) {
     if (str.compare("Grass", Qt::CaseInsensitive) == 0)
         return LaneType::Grass;
@@ -16,7 +21,11 @@ static LaneType stringToLaneType(const QString& str) {
     throw std::runtime_error("Invalid lane type in config file: " + str.toStdString());
 }
 
-
+/**
+ * @brief Maps string lane position to corresponding LanePosition enum
+ * @param str - lane position as string
+ * @return LanePosition as defined in GameMap
+ */
 static LanePosition stringToLanePosition(const QString& str) {
     if (str == "GRASS_BOTTOM")     return LanePosition::GRASS_BOTTOM;
     if (str == "GRASS_LOWER_MID")  return LanePosition::GRASS_LOWER_MID;
@@ -30,6 +39,11 @@ static LanePosition stringToLanePosition(const QString& str) {
 }
 
 
+/**
+ * @brief Maps string difficulty to corresponding DifficultyType enum
+ * @param str - difficulty as string
+ * @return DifficultyType as defined in GameMap
+ */
 static DifficultyType stringToDifficulty(const QString& str) {
     if (str.compare("Easy", Qt::CaseInsensitive) == 0) return DifficultyType::Easy;
     if (str.compare("Medium", Qt::CaseInsensitive) == 0) return DifficultyType::Medium;
@@ -39,7 +53,10 @@ static DifficultyType stringToDifficulty(const QString& str) {
 }
 
 
-
+/**
+ * @brief Reads layout config file for spawn points.
+ * @param configFile - string path to config file
+ */
 void GameMap::loadMapLayoutConfig(const QString& configFile) {
     QFile file(configFile);
     if (!file.open(QIODevice::ReadOnly)) {
@@ -81,6 +98,10 @@ void GameMap::loadMapLayoutConfig(const QString& configFile) {
 }
 
 
+/**
+ * @brief Reads difficulty config file for difficulty settings
+ * @param configFile - string path to config file
+ */
 void GameMap::loadLevelDifficultyConfig(const QString& configFile) {
     QFile file(configFile);
     if (!file.open(QIODevice::ReadOnly)) {
@@ -136,7 +157,10 @@ void GameMap::loadLevelDifficultyConfig(const QString& configFile) {
 }
 
 
-
+/**
+ * @brief Prints out current difficulty settings
+ * @param difficulty - DifficultyType as defined in GameMap
+ */
 void GameMap::debug_printDifficultyConfig(DifficultyType difficulty){
     auto cfg = getDifficultyConfig(difficulty);
     qDebug() << "Config:"
@@ -149,6 +173,10 @@ void GameMap::debug_printDifficultyConfig(DifficultyType difficulty){
 }
 
 
+/**
+ * @brief Gets Y coordinates for road spawn points
+ * @return integer vector of road spawn points
+ */
 std::vector<int> GameMap::getRoadSpawnPoints(){
     std::vector<int> spawnPoints;
     foreach (LaneConfig lane, m_lanes) {
@@ -160,6 +188,10 @@ std::vector<int> GameMap::getRoadSpawnPoints(){
 }
 
 
+/**
+ * @brief Gets Y coordinates for grass spawn points
+ * @return integer vector of grass spawn points
+ */
 std::vector<int> GameMap::getGrassSpawnPoints(){
     std::vector<int> spawnPoints;
     foreach (LaneConfig lane, m_lanes) {
@@ -171,6 +203,10 @@ std::vector<int> GameMap::getGrassSpawnPoints(){
 }
 
 
+/**
+ * @brief Gets Y coordinates for rendering road assets.
+ * @return integer vector of road rendering coordinates
+ */
 std::vector<int> GameMap::getRoadRenderCoordinates(){
     std::vector<int> renderCoordinates;
     foreach (LaneConfig lane, m_lanes) {
@@ -181,7 +217,13 @@ std::vector<int> GameMap::getRoadRenderCoordinates(){
     return renderCoordinates;
 }
 
-// delete if not used
+
+/**
+ * @brief Gets Y coordinates for rendering grass assets.
+ * @return integer vector of grass rendering coordinates
+ *
+ * @note Currently grass assets are not loaded, howeverm this might change in the future.
+ */
 std::vector<int> GameMap::getGrassRenderCoordinates(){
     std::vector<int> renderCoordinates;
     foreach (LaneConfig lane, m_lanes) {

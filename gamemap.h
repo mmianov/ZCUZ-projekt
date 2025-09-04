@@ -37,22 +37,9 @@ struct levelDifficultyConfig {
 };
 
 
-
-
-
-// co chce, żeby miała mapa:
-/*
-- chce zmienić ilość/prędkość samochodów skonfigurowanych na danej ulicy
-- chce zmienić czy na danej ulicy samochody jadą w prawo czy w lewo
-- chce dostosować dane w zależności od poziomu trudności
-
-Co będzie na stałe w mapie:
-- ilość dróg i trawy
-
-
-*/
-
-
+/**
+ * @brief Class responsible for handling map generation, including reading configuration file and keeping roads and grass spawn points.
+ */
 class GameMap
 {
 public:
@@ -83,7 +70,7 @@ private:
     int m_numOfCars;
     int m_numOfBoosters;
     int m_numOfObstacles;
-    int m_numOfLanes; //?
+    int m_numOfLanes;
 
 };
 

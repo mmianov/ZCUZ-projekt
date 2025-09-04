@@ -4,6 +4,9 @@
 #include "gameconfig.h"
 #include "gameobject.h"
 
+/**
+ * @brief Class responsible for representing Car objects in the game.
+ */
 class Car : public GameObject
     {
     public:

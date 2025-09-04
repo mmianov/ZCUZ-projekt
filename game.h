@@ -8,7 +8,9 @@
 #include "boostermanager.h"
 #include "gamemap.h"
 
-
+/**
+ * @brief Class responsible for initiating the game and calling different program components within the MVC pattern to execute the game.
+ */
 class Game
 {
 

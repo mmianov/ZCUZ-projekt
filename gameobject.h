@@ -4,17 +4,15 @@
 #include <QPointF>
 #include "gameobjectobserver.h"
 
-// TODO
 
-/*
-GameObject musi mieć by deafult jako Subject, czyli mieć opcje
-    void attachObserver(GameObjectObserver *observer);
-    void detachObserver(GameObjectObserver *observer);
-    void notify();
-
-
-*/
-
+/**
+ * @brief Abstract class responsible for creating a generic game object. It contains generic calls to get X and Y location as well as width and height
+ * of the object. Each game object has its own Observer to draw it on QT scene, in accordance with Observer programming pattern.
+ *
+ * @note Currently, both move() and prepareMove() are abstract. However, their implementation in Frog, Obstacle, Car or Booster is pretty much the same.
+ * The reason for such a decision comes from the need of flexibility - although now the classes that inherit from GameObject behave the same, it might change
+ * in the future. Abstract class approach gives more control over any changes in the future.
+ */
 class GameObject
 {
 public:
@@ -41,7 +39,6 @@ protected:
     int m_y;
     int m_width;
     int m_height;
-    //std::list<GameObjectObserver *> list_observer;
     GameObjectObserver *m_observer;
 
 };

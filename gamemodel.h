@@ -8,6 +8,9 @@
 #include "obstaclemanager.h"
 #include "boostermanager.h"
 
+/**
+ * @brief Class responsible for game logic and mechanics. It has static methods that are meant to update the state of the game.
+ */
 class GameModel {
 public:
     GameModel();

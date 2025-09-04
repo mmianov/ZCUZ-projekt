@@ -9,7 +9,11 @@
 #include <QGraphicsProxyWidget>
 #include <QPointer>
 
-
+/**
+ * @brief Class responsible for adding objects to QT scene and drawing them.
+ *
+ * This class is meant for drawing and general UI/UX functionality and is therefore isolated as a part MVC pattern.
+ */
 class GameView : public QGraphicsView {
 public:
     GameView(QWidget *parent = nullptr);

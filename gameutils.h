@@ -5,6 +5,9 @@
 #include <QString>
 #include "gameconfig.h"
 
+/**
+ * @brief Class responsible for handling various tasks like generating random values and mapping sprite keys.
+ */
 class GameUtils
 {
 public:

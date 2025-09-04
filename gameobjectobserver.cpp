@@ -1,10 +1,5 @@
 #include "gameobjectobserver.h"
 
-
-// todo: maybe cropp them better
-// todo: uwspólnić wymiary spritesów i wymiary samochodów, ponieważ inaczej jest dziwny hitbox
-
-
 QMap<QString, SpriteInfo> spriteMapper = {
     { "car_pink_left",  { ":/assets/city_cars_2.png", 0, 0, 53, 25 } },
     { "car_pink_right", { ":/assets/city_cars_2.png", 0, 25, 53, 20 } },
@@ -25,26 +20,30 @@ QMap<QString, SpriteInfo> spriteMapper = {
 
 
 
-void GameObjectObserver::setColor(QColor color){
-    m_color = color;
-    //setBrush(m_color);
-}
-
+/**
+ * @brief Updates X and Y position of the observed object.
+ * @param x
+ * @param y
+ */
 void GameObjectObserver::update(int x, int y){
     m_x = x;
     m_y = y;
 }
 
 
+/**
+ * @brief Draws X and Y position of the observed object on the scene.
+ */
 void GameObjectObserver::draw(){
     setPos(m_x, m_y);
 
 }
 
 
-//
-
-
+/**
+ * @brief Sets sprite for the object according to specified information.
+ * @param info - SpriteInfo struct with information about path to the sprite and how to crop the sprite.
+ */
 void GameObjectObserver::setSprite(const SpriteInfo &info){
     QPixmap spriteSheet(info.spriteSheetPath);
 

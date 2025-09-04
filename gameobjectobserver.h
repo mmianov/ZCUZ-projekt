@@ -17,6 +17,13 @@ struct SpriteInfo {
 extern QMap<QString, SpriteInfo> spriteMapper;
 
 
+/**
+ * @brief Class responsible for observing and drawing game object on the QT scene.
+ *
+ * This class was implemented in accordance with the Observer pattern. Its purpose is to make drawing the objects on the screens independent
+ * from the game logic itself, so if anything changes drawing-wise, the drawing logic stack/technology is isolated from the underlying logic.
+ *
+ */
 class GameObjectObserver : public QGraphicsPixmapItem
 {
 public:
@@ -24,7 +31,6 @@ public:
         :m_x(x), m_y(y), m_width(width), m_height(heigth){
         setPos(x, y);
     }
-    void setColor(QColor color);
     void setSprite(const SpriteInfo &info);
     void update(int x, int y);
     void draw();
@@ -34,7 +40,6 @@ private:
     int m_y;
     int m_width;
     int m_height;
-    QColor m_color;
 
 
 };
